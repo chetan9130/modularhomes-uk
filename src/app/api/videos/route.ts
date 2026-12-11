@@ -1,12 +1,13 @@
-
 import { normalizeError } from "@/lib/errors";
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { getPublishedVideos, getPaginatedVideos } from "@/lib/videoStore";
+import { maybeTriggerTrafficVideoSync } from "@/lib/youtubeService";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export async function GET(request: NextRequest) {
+  after(() => maybeTriggerTrafficVideoSync());
   try {
     const { searchParams } = new URL(request.url);
     const category = searchParams.get("category") || undefined;
@@ -57,7 +58,7 @@ export async function GET(request: NextRequest) {
       }
     );
   } catch (errorCause: unknown) {
-      const error = normalizeError(errorCause);
+    const error = normalizeError(errorCause);
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch videos" },
       { status: 500 }

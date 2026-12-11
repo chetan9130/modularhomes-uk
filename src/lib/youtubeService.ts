@@ -1,7 +1,15 @@
 
 import { normalizeError } from "@/lib/errors";
 import { VideoItem, YouTubeSyncResult, SyncStats } from "@/types/video";
-import { batchUpsertVideos, readVideosFromStore, writeVideosToStore, saveSyncStats, getTotalVideoCount } from "./videoStore";
+import {
+  batchUpsertVideos,
+  readVideosFromStore,
+  writeVideosToStore,
+  saveSyncStats,
+  getTotalVideoCount,
+  readAutoSyncConfigFromDb,
+  saveAutoSyncConfig,
+} from "./videoStore";
 import { slugifyVideoTitle } from "./videoSlug";
 
 // Helper to convert ISO 8601 duration (e.g. PT5M12S) to seconds
@@ -431,5 +439,74 @@ export async function syncYouTubeChannel(options?: {
       stats,
       errors: [err.message || "YouTube API Error"],
     };
+  }
+}
+
+// In-memory throttle to avoid hitting global_settings on every concurrent request
+let lastTrafficSyncCheckAt = 0;
+
+/**
+ * Traffic-driven background auto-sync (WP-Cron style).
+ * Intended to be invoked inside Next.js `after()` so it adds zero latency
+ * to user requests while still completing cleanly on serverless platforms.
+ */
+export async function maybeTriggerTrafficVideoSync(): Promise<void> {
+  const nowMs = Date.now();
+  if (nowMs - lastTrafficSyncCheckAt < 60_000) {
+    return;
+  }
+  lastTrafficSyncCheckAt = nowMs;
+
+  try {
+    const config = await readAutoSyncConfigFromDb();
+    if (!config.enabled) return;
+
+    const intervalMs = Math.max(5, config.intervalMinutes || 60) * 60 * 1000;
+    const lastRunMs = config.lastRunAt ? new Date(config.lastRunAt).getTime() : 0;
+
+    if (config.lastRunStatus === "running" && nowMs - lastRunMs < 120_000) {
+      return;
+    }
+
+    if (nowMs - lastRunMs < intervalMs) {
+      return;
+    }
+
+    // Claim lock in DB before syncing so parallel Lambdas do not duplicate work
+    const startIso = new Date().toISOString();
+    await saveAutoSyncConfig({
+      ...config,
+      lastRunAt: startIso,
+      lastRunStatus: "running",
+      lastRunMessage: "Background traffic sync in progress...",
+    });
+
+    const result = await syncYouTubeChannel({
+      maxPages: config.syncScope === "full" ? 3 : 1,
+      includeAllHistorical: true,
+      skipFileWrite: true,
+    });
+
+    const endNow = new Date();
+    const nextRun = new Date(endNow.getTime() + intervalMs).toISOString();
+
+    await saveAutoSyncConfig({
+      ...config,
+      lastRunAt: endNow.toISOString(),
+      nextRunAt: nextRun,
+      lastRunStatus: result.success ? "success" : "error",
+      lastRunMessage: result.message,
+      history: [
+        {
+          executedAt: endNow.toISOString(),
+          newVideos: result.newVideosCount || 0,
+          updatedVideos: result.updatedVideosCount || 0,
+          status: (result.success ? "success" : "error") as "success" | "error",
+        },
+        ...(config.history || []).slice(0, 9),
+      ],
+    });
+  } catch (err) {
+    console.warn("Traffic-triggered background video sync notice:", err);
   }
 }

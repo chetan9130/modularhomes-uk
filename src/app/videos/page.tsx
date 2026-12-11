@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import { getPublicPageBySlug } from "@/lib/pageDataServer";
 import { getPaginatedVideos } from "@/lib/videoStore";
+import { maybeTriggerTrafficVideoSync } from "@/lib/youtubeService";
 import VideosClient from "./VideosClient";
 
 export const dynamic = "force-dynamic";
@@ -74,6 +76,7 @@ export async function generateMetadata({ searchParams }: VideosPageProps): Promi
 }
 
 export default async function VideosPage({ searchParams }: VideosPageProps) {
+  after(() => maybeTriggerTrafficVideoSync());
   const sp = searchParams ? await searchParams : {};
   const page = Math.max(1, parseInt(sp.page || "1", 10) || 1);
   const category = sp.category || "All";
