@@ -332,8 +332,13 @@ export async function syncYouTubeChannel(options?: {
       const contentDetails = item.contentDetails;
       const statistics = item.statistics;
 
-      // Exclude known demo IDs
-      if (KNOWN_DEMO_VIDEO_IDS.has(vId)) {
+      // Exclude known demo IDs and private/deleted YouTube entries
+      const rawTitle = snippet?.title || "";
+      if (
+        KNOWN_DEMO_VIDEO_IDS.has(vId) ||
+        rawTitle === "Private video" ||
+        rawTitle === "Deleted video"
+      ) {
         continue;
       }
 

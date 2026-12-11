@@ -1121,8 +1121,8 @@ export async function batchUpsertVideos(
     videos.map((v) => v.slug).filter((s): s is string => typeof s === "string" && s.length > 0)
   );
 
-  // Check Supabase for existing video IDs & slugs so counts and slugs stay accurate on serverless
-  const dbExistingByYtId = new Map<string, string>();
+  // Check Supabase for existing video IDs, slugs, and admin-edited fields so counts and edits stay preserved
+  const dbExistingByYtId = new Map<string, { slug: string; title?: string; category?: string; is_published?: boolean }>();
   if (isSupabaseConfigured()) {
     try {
       const incomingIds = videosData.map((v) => v.youtubeVideoId).filter((id): id is string => Boolean(id));
@@ -1130,12 +1130,17 @@ export async function batchUpsertVideos(
         const chunk = incomingIds.slice(i, i + 100);
         const { data: existingRows } = await supabaseAdmin
           .from("videos")
-          .select("youtube_video_id, slug")
+          .select("youtube_video_id, slug, title, category, is_published")
           .in("youtube_video_id", chunk);
         if (existingRows) {
           for (const r of existingRows) {
             if (r.youtube_video_id) {
-              dbExistingByYtId.set(r.youtube_video_id, r.slug || "");
+              dbExistingByYtId.set(r.youtube_video_id, {
+                slug: r.slug || "",
+                title: r.title || undefined,
+                category: r.category || undefined,
+                is_published: r.is_published !== undefined ? r.is_published : undefined,
+              });
               if (r.slug) existingSlugs.add(r.slug);
             }
           }
@@ -1149,21 +1154,32 @@ export async function batchUpsertVideos(
   for (const item of videosData) {
     if (!item.youtubeVideoId) continue;
     const existingIdx = videos.findIndex((v) => v.youtubeVideoId === item.youtubeVideoId);
-    const dbSlug = dbExistingByYtId.get(item.youtubeVideoId);
-    const existsInDb = dbExistingByYtId.has(item.youtubeVideoId);
+    const dbExisting = dbExistingByYtId.get(item.youtubeVideoId);
+    const existsInDb = Boolean(dbExisting);
     let finalVideo: VideoItem;
 
     if (existingIdx >= 0 || existsInDb) {
       const existing = existingIdx >= 0 ? videos[existingIdx] : undefined;
+      const preservedTitle = dbExisting?.title || existing?.title || item.title || "Untitled Cabin Video";
+      const preservedCategory = dbExisting?.category || existing?.category || item.category || "Building Tours";
+      const preservedPublished =
+        dbExisting?.is_published !== undefined
+          ? dbExisting.is_published
+          : existing?.isPublished !== undefined
+          ? existing.isPublished
+          : true;
       const slug =
-        item.slug ||
-        dbSlug ||
+        dbExisting?.slug ||
         existing?.slug ||
-        slugifyVideoTitle(item.title || existing?.title || "Untitled Cabin Video", item.youtubeVideoId);
+        item.slug ||
+        slugifyVideoTitle(preservedTitle, item.youtubeVideoId);
 
       finalVideo = normalizeVideo({
         ...(existing || {}),
         ...item,
+        title: preservedTitle,
+        category: preservedCategory,
+        isPublished: preservedPublished,
         slug,
         updatedAt: now,
       });
@@ -1250,19 +1266,55 @@ export async function batchUpsertVideos(
     writeVideosToStore(videos);
   }
 
-  // Batch upsert to Supabase
+  // Ensure candidate slugs don't collide with any existing slug in Supabase (prevents videos_slug_key error)
   if (isSupabaseConfigured() && toUpsertDb.length > 0) {
-    try {
-      for (let i = 0; i < toUpsertDb.length; i += 50) {
-        const chunk = toUpsertDb.slice(i, i + 50);
-        await supabaseAdmin.from("videos").upsert(chunk, { onConflict: "youtube_video_id" });
+    const takenByOther = new Map<string, string>();
+    const allCandidateSlugs = Array.from(new Set(toUpsertDb.map((r) => r.slug).filter(Boolean)));
+    for (let i = 0; i < allCandidateSlugs.length; i += 100) {
+      const chunk = allCandidateSlugs.slice(i, i + 100);
+      const { data: slugRows } = await supabaseAdmin
+        .from("videos")
+        .select("youtube_video_id, slug")
+        .in("slug", chunk);
+      if (slugRows) {
+        for (const row of slugRows) {
+          if (row.slug && row.youtube_video_id) {
+            takenByOther.set(row.slug.toLowerCase(), row.youtube_video_id);
+          }
+        }
       }
-      for (let i = 0; i < redirectsToUpsert.length; i += 50) {
-        const chunk = redirectsToUpsert.slice(i, i + 50);
-        await supabaseAdmin.from("redirects").upsert(chunk, { onConflict: "from_path" });
+    }
+
+    const batchSeenSlugs = new Set<string>();
+    for (const row of toUpsertDb) {
+      let slugLower = (row.slug || "").toLowerCase();
+      const ownerYtId = takenByOther.get(slugLower);
+      if ((ownerYtId && ownerYtId !== row.youtube_video_id) || batchSeenSlugs.has(slugLower)) {
+        const suffix = (row.youtube_video_id || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        row.slug = `${row.slug}-${suffix}`;
+        slugLower = row.slug.toLowerCase();
+        const memItem = videos.find((v) => v.youtubeVideoId === row.youtube_video_id);
+        if (memItem) memItem.slug = row.slug;
       }
-    } catch (e) {
-      console.error("Batch upsert Supabase error:", e);
+      batchSeenSlugs.add(slugLower);
+    }
+  }
+
+  // Batch upsert to Supabase (throw on error so failures are surfaced, never swallowed)
+  if (isSupabaseConfigured() && toUpsertDb.length > 0) {
+    for (let i = 0; i < toUpsertDb.length; i += 50) {
+      const chunk = toUpsertDb.slice(i, i + 50);
+      const { error } = await supabaseAdmin.from("videos").upsert(chunk, { onConflict: "youtube_video_id" });
+      if (error) {
+        throw new Error(`Could not save YouTube videos to Supabase: ${error.message}`);
+      }
+    }
+    for (let i = 0; i < redirectsToUpsert.length; i += 50) {
+      const chunk = redirectsToUpsert.slice(i, i + 50);
+      const { error: redirErr } = await supabaseAdmin.from("redirects").upsert(chunk, { onConflict: "from_path" });
+      if (redirErr) {
+        console.warn("Redirect upsert warning:", redirErr.message);
+      }
     }
   }
 
