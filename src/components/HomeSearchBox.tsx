@@ -271,40 +271,13 @@ export default function HomeSearchBox({
   };
 
   return (
-    <section className="py-8 sm:py-12 bg-white">
+    <section className="-mt-8 sm:-mt-10 pb-4 relative z-20">
       <div className="wrap">
-        <div className="card p-4 sm:p-7 pb-5 sm:pb-7 shadow-sm border border-[#e7e9ee]">
-          {/* Header & Badges */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4 sm:mb-6">
-            <div>
-              <div className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.2em] text-[#d97706] mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#fcb907]"></span>
-                <span>Interactive Model Explorer</span>
-              </div>
-              <h2 className="text-xl xs:text-2xl sm:text-4xl font-black tracking-[-1px] sm:tracking-[-1.3px] text-[#101114] m-0">
-                Find Your Perfect Home
-              </h2>
-              <p className="text-xs sm:text-base text-[#6b7280] mt-1 sm:mt-1.5 mb-0 font-medium">
-                Search hundreds of engineered modular homes, floor plans, and turnkey kits across the country.
-              </p>
-            </div>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="text-xs font-bold text-[#d97706] hover:text-[#b45309] hover:underline self-start sm:self-auto flex items-center gap-1 cursor-pointer"
-              >
-                <X className="w-3.5 h-3.5" />
-                <span>Reset Filters</span>
-              </button>
-            )}
-          </div>
-
-          {/* Search Form */}
+        <div className="bg-white rounded-2xl p-3.5 sm:p-4.5 shadow-[0_12px_35px_rgba(16,24,40,0.10)] border border-[#e7e9ee]">
+          {/* Compact Search Form */}
           <form
             onSubmit={handleSearch}
-            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[repeat(5,1fr)_180px] gap-2.5 sm:gap-3 items-stretch"
+            className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[repeat(5,1fr)_165px] gap-2 sm:gap-2.5 items-stretch"
           >
             {/* 1. Home Type */}
             <CustomDropdown
@@ -384,11 +357,11 @@ export default function HomeSearchBox({
             </button>
           </form>
 
-          {/* Quick Filter Suggestion Pills & Trust Badge */}
-          <div className="mt-4 pt-3.5 border-t border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-xs text-[#6b7280]">
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-1 -mx-1 px-1 md:flex-wrap md:overflow-visible">
-              <span className="text-[10.5px] font-black text-[#9ca3af] uppercase tracking-wider shrink-0 mr-1">
-                Popular:
+          {/* Quick Filter Suggestion Pills */}
+          <div className="mt-3 pt-2.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6b7280]">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5 md:flex-wrap md:overflow-visible">
+              <span className="text-[11px] font-bold text-[#6b7280] shrink-0 mr-1">
+                Popular Searches:
               </span>
               <button
                 type="button"

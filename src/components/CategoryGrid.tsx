@@ -59,28 +59,27 @@ export default function CategoryGrid({ categories, collections }: CategoryGridPr
   }
 
   return (
-    <section className="py-10 sm:py-16 bg-[#f6f7f9]">
+    <section className="pt-4 pb-10 sm:pt-5 sm:pb-12 bg-white">
       <div className="wrap">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-8 font-sans">
-          <div>
-            <h2 className="font-sans text-2xl sm:text-4xl font-black tracking-[-1.2px] text-[#101114] m-0">
-              Shop by Home Type
+        <div className="relative flex flex-col sm:flex-row items-center justify-center gap-2 mb-5 sm:mb-6 font-sans">
+          <div className="flex items-center justify-center gap-3 w-full">
+            <span className="hidden md:block h-px w-16 lg:w-24 bg-[#e7e9ee]" />
+            <h2 className="font-sans text-xl sm:text-3xl font-black tracking-[-0.8px] text-[#101114] m-0 text-center">
+              Explore <span className="italic text-[#d97706]">Modular Home Styles</span>
             </h2>
-            <p className="font-sans text-xs sm:text-base text-[#6b7280] mt-1 sm:mt-1.5 mb-0 font-medium">
-              Explore our most popular home categories and engineered architectural series.
-            </p>
+            <span className="hidden md:block h-px w-16 lg:w-24 bg-[#e7e9ee]" />
           </div>
           <Link
             href="/buildings"
-            className="font-sans text-[#d97706] hover:text-[#b45309] font-black text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group"
+            className="sm:absolute sm:right-0 font-sans text-[#4b5563] hover:text-[#d97706] font-bold text-xs hover:underline whitespace-nowrap flex items-center gap-1 group"
           >
-            <span>View All Categories ({displayItems.length})</span>
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
+            <span>All home categories ({displayItems.length})</span>
+            <span className="group-hover:translate-x-0.5 transition-transform">→</span>
           </Link>
         </div>
 
         {/* 10 Canonical Category Cards 5-Column Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4.5 font-sans">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 font-sans">
           {displayItems.map((cat) => (
             <Link
               key={cat.id}

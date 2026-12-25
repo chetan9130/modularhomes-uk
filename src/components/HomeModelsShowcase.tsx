@@ -138,7 +138,7 @@ export default function HomeModelsShowcase({
         const name = (h.name || "").toLowerCase();
         const slug = (h.slug || "").toLowerCase();
         return !name.includes("bunker") && !name.includes("bomb") && !name.includes("shelter") &&
-               !slug.includes("bunker") && !slug.includes("bomb") && !slug.includes("shelter");
+          !slug.includes("bunker") && !slug.includes("bomb") && !slug.includes("shelter");
       });
       if (cleanInitial.length > 0) return cleanInitial;
     }
@@ -167,18 +167,18 @@ export default function HomeModelsShowcase({
         idx === 0
           ? "Best Seller"
           : idx === 1
-          ? "Quick Ship"
-          : idx === 2
-          ? "Popular"
-          : idx === 3
-          ? "Top Rated"
-          : idx === 5
-          ? "Featured"
-          : idx === 7
-          ? "New Arrival"
-          : idx === 9
-          ? "Customer Favorite"
-          : undefined;
+            ? "Quick Ship"
+            : idx === 2
+              ? "Popular"
+              : idx === 3
+                ? "Top Rated"
+                : idx === 5
+                  ? "Featured"
+                  : idx === 7
+                    ? "New Arrival"
+                    : idx === 9
+                      ? "Customer Favorite"
+                      : undefined;
 
       const fallback = getCategoryFallbackImage(p.category || p.series, p.name, p.slug);
       const img =
@@ -239,11 +239,10 @@ export default function HomeModelsShowcase({
               <button
                 key={tab.id}
                 onClick={() => setActiveTabId(tab.id)}
-                className={`whitespace-nowrap px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer shrink-0 flex items-center gap-2 border ${
-                  isActive
+                className={`whitespace-nowrap px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer shrink-0 flex items-center gap-2 border ${isActive
                     ? "bg-[#101114] text-[#fcb907] border-[#101114] shadow-md -translate-y-0.5"
                     : "bg-[#f8f9fa] text-[#4b5563] border-[#e7e9ee] hover:bg-gray-100 hover:text-[#101114]"
-                }`}
+                  }`}
               >
                 <span>{tab.label}</span>
               </button>

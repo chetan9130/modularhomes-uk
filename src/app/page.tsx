@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowRight, Layers, Play, Star, ShieldCheck } from "lucide-react";
-import TrustBar from "@/components/TrustBar";
+import { ArrowRight, Play, Truck, BadgeDollarSign, Wrench, Star } from "lucide-react";
 import HomeSearchBox from "@/components/HomeSearchBox";
 import CategoryGrid from "@/components/CategoryGrid";
 import HomeProductCard, { ProductItem } from "@/components/HomeProductCard";
@@ -147,86 +146,77 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      {/* 1. PROFESSIONAL ARCHITECTURAL HERO SECTION */}
-      <section 
-        className="min-h-[580px] sm:min-h-[640px] lg:min-h-[690px] text-white flex items-center relative overflow-hidden bg-[#0b0f17] bg-cover bg-center pb-8 sm:pb-12"
+      {/* 1. COMPACT SHOP-FIRST HERO BANNER */}
+      <section
+        className="text-white relative overflow-hidden bg-[#0b0f17] bg-cover bg-center pt-7 pb-14 sm:pt-9 sm:pb-16 lg:pt-10 lg:pb-16"
         style={{
-          backgroundImage: `linear-gradient(105deg, rgba(11,15,23,0.93) 0%, rgba(11,15,23,0.80) 46%, rgba(11,15,23,0.38) 100%), url('${heroBgImage}')`
+          backgroundImage: `linear-gradient(95deg, rgba(11,15,23,0.92) 0%, rgba(11,15,23,0.75) 44%, rgba(11,15,23,0.18) 100%), url('${heroBgImage}')`,
         }}
       >
-        {/* Subtle Ambient Radial Lighting */}
-        <div className="absolute -top-24 left-10 w-96 h-96 bg-[#fcb907]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-10 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="wrap w-full py-12 sm:py-16 md:py-20 relative z-10">
-          <div className="max-w-3xl text-left">
-            {/* Luxury Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101114]/80 backdrop-blur-md border border-[#fcb907]/40 text-[#fcb907] text-[11px] sm:text-xs font-black uppercase tracking-widest mb-4 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-[#fcb907] animate-pulse" />
-              <span>{heroTagline}</span>
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="text-3xl xs:text-4xl sm:text-5xl lg:text-[56px] xl:text-[62px] font-black tracking-[-1.5px] sm:tracking-[-2.2px] text-white leading-[1.08] sm:leading-[1.02] mb-4 sm:mb-5 drop-shadow-sm">
-              {heroHeading}
-            </h1>
-
-            {/* Subheading */}
-            <p className="text-sm sm:text-base md:text-[17px] text-gray-200 leading-relaxed max-w-2xl mb-6 sm:mb-8 font-normal drop-shadow-xs">
-              {heroDesc}
+        <div className="wrap w-full relative z-10">
+          <div className="max-w-xl text-left">
+            {/* Compact Eyebrow */}
+            <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#fcb907] mb-1.5">
+              MODERN. DURABLE. FACTORY-BUILT.
             </p>
 
-            {/* Side-by-Side Interactive CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
-              <Link
-                href="/quote"
-                className="inline-flex items-center justify-center gap-2 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] py-3.5 px-6 sm:px-7 text-sm sm:text-base font-black rounded-xl shadow-lg hover:shadow-[0_10px_30px_rgba(252,185,7,0.35)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 group"
-              >
-                <span>Get Instant Quote</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform stroke-[2.5]" />
-              </Link>
+            {/* Tight 2-Line Headline */}
+            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-black tracking-[-1.2px] text-white leading-[1.06] mb-2.5 drop-shadow-sm">
+              Find Your Perfect
+              <span className="block text-[#fcb907]">Modular Home</span>
+            </h1>
 
+            {/* Short Subheading */}
+            <p className="text-xs sm:text-sm md:text-[15px] text-gray-200 leading-snug max-w-md mb-4 sm:mb-5 font-medium">
+              Browse turnkey modular homes, barndominiums, cabins, ADUs, and custom kits delivered nationwide.
+            </p>
+
+            {/* Primary & Secondary CTAs */}
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
               <Link
                 href="/buildings"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white text-white hover:text-[#101114] backdrop-blur-md border border-white/30 hover:border-white py-3.5 px-6 text-sm sm:text-base font-bold rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] py-2.5 px-5 text-xs sm:text-sm font-black rounded-lg shadow-md transition-all duration-200 group"
               >
-                <span>Browse 50+ Models</span>
-                <Layers className="w-4 h-4" />
+                <span>Browse Modular Homes</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform stroke-[2.5]" />
               </Link>
 
               <Link
                 href="/videos"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-300 hover:text-[#fcb907] transition-colors py-2 px-1 group"
+                className="inline-flex items-center justify-center gap-2 bg-[#0b0f17]/70 hover:bg-white/15 backdrop-blur-xs border border-white/35 text-white py-2.5 px-4 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200"
               >
-                <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-xs flex items-center justify-center group-hover:bg-[#fcb907] group-hover:text-[#101114] transition-colors shadow-xs">
-                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
-                </span>
+                <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Watch Video Tours</span>
               </Link>
             </div>
 
-            {/* Trust Proof Micro-Ribbon */}
-            <div className="pt-4 border-t border-white/15 flex items-center gap-3.5 text-xs sm:text-sm text-gray-300">
-              <div className="flex items-center text-[#fcb907] gap-0.5">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current text-[#fcb907]" />
-                ))}
+            {/* Inline 4-Item Trust Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-[11px] sm:text-xs text-gray-200 font-semibold max-w-xl">
+              <div className="flex items-center gap-1.5">
+                <Truck className="w-4 h-4 text-[#fcb907] shrink-0" />
+                <span className="leading-tight">Nationwide Delivery</span>
               </div>
-              <div className="font-semibold text-gray-200">
-                <span className="font-black text-white">4.9/5 Rating</span> • 1,200+ Delivered Residences Nationwide
+              <div className="flex items-center gap-1.5">
+                <BadgeDollarSign className="w-4 h-4 text-[#fcb907] shrink-0" />
+                <span className="leading-tight">Budget-Friendly Options</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Wrench className="w-4 h-4 text-[#fcb907] shrink-0" />
+                <span className="leading-tight">Turnkey + DIY Choices</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Star className="w-4 h-4 text-[#fcb907] shrink-0" />
+                <span className="leading-tight">Hundreds of Models</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. TRUST / BENEFITS (Floating Overlap Bar) */}
-      <TrustBar />
-
-      {/* 3. FIND YOUR PERFECT HOME (Search & Filter Section) */}
+      {/* 2. FLOATING COMPACT SEARCH & FILTER BAR */}
       <HomeSearchBox categories={homeCategories} totalModelsCount={homeProducts?.length} />
 
-      {/* 4. SHOP BY HOME TYPE (10 Category 5-Column Grid) */}
+      {/* 3. EXPLORE MODULAR HOME STYLES (Immediately visible above the fold) */}
       <CategoryGrid categories={homeCategories} collections={collections} />
 
       {/* 5. HOMES AVAILABLE RIGHT NOW (Interactive Category-Filtered Home Models Showcase) */}

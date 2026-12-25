@@ -1,24 +1,72 @@
 {
   "enabled": true,
-  "intervalMinutes": 60,
+  "intervalMinutes": 15,
   "syncShorts": true,
   "syncScope": "latest",
-  "lastRunAt": "2026-10-16T12:56:44.193Z",
-  "nextRunAt": "2026-10-16T13:56:44.193Z",
+  "lastRunAt": "2026-12-11T20:24:04.151Z",
+  "nextRunAt": "2026-12-11T20:39:04.151Z",
   "lastRunStatus": "success",
   "lastRunMessage": "Successfully synchronized 100 videos from YouTube channel.",
   "history": [
     {
-      "executedAt": "2026-10-16T12:56:44.193Z",
-      "newVideos": 0,
-      "updatedVideos": 100,
+      "executedAt": "2026-12-11T20:24:04.151Z",
+      "newVideos": 40,
+      "updatedVideos": 60,
       "status": "success"
     },
     {
-      "executedAt": "2026-10-16T12:53:51.579Z",
+      "status": "error",
       "newVideos": 0,
-      "updatedVideos": 100,
-      "status": "success"
+      "executedAt": "2026-12-11T20:23:07.891Z",
+      "updatedVideos": 0
+    },
+    {
+      "status": "success",
+      "newVideos": 0,
+      "executedAt": "2026-12-11T20:18:38.250Z",
+      "updatedVideos": 100
+    },
+    {
+      "status": "success",
+      "newVideos": 4,
+      "executedAt": "2026-12-11T20:18:21.000Z",
+      "updatedVideos": 46
+    },
+    {
+      "status": "success",
+      "newVideos": 36,
+      "executedAt": "2026-12-11T19:11:31.408Z",
+      "updatedVideos": 64
+    },
+    {
+      "status": "success",
+      "newVideos": 36,
+      "executedAt": "2026-12-11T19:06:53.419Z",
+      "updatedVideos": 14
+    },
+    {
+      "status": "success",
+      "newVideos": 0,
+      "executedAt": "2026-12-11T18:18:05.736Z",
+      "updatedVideos": 100
+    },
+    {
+      "status": "success",
+      "newVideos": 0,
+      "executedAt": "2026-12-11T18:17:42.407Z",
+      "updatedVideos": 100
+    },
+    {
+      "status": "success",
+      "newVideos": 35,
+      "executedAt": "2026-12-11T18:16:42.825Z",
+      "updatedVideos": 65
+    },
+    {
+      "status": "success",
+      "newVideos": 0,
+      "executedAt": "2026-12-10T05:33:28.996Z",
+      "updatedVideos": 100
     }
   ]
 }
