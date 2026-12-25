@@ -96,22 +96,22 @@ export function generateUniqueSlug(
 export function formatVideoMetaDescription(rawDescription?: string, videoTitle?: string): string {
   if (!rawDescription || typeof rawDescription !== "string") {
     const title = (videoTitle || "modular home and cabin").replace(/#/g, "").trim();
-    return `Watch official video tour of ${title} by ModularHome.com. Explore floor plans, specs, and prefab construction.`.slice(0, 155);
+    return `Watch official video tour of ${title} by ModularHomes.co.uk. Explore floor plans, specs, and prefab construction.`.slice(0, 155);
   }
 
   let text = rawDescription
     // Clean up domain references in markdown links or URLs to readable brand domain names
     .replace(/\[https?:\/\/(?:www\.)?amishbuiltcabins\.com\/?\]\([^)]+\)/gi, "AmishBuiltCabins.com.")
-    .replace(/\[https?:\/\/(?:www\.)?modularhome\.com\/?\]\([^)]+\)/gi, "ModularHome.com.")
+    .replace(/\[https?:\/\/(?:www\.)?modularhome\.com\/?\]\([^)]+\)/gi, "ModularHomes.co.uk.")
     .replace(/https?:\/\/(?:www\.)?amishbuiltcabins\.com\/?/gi, "AmishBuiltCabins.com.")
-    .replace(/https?:\/\/(?:www\.)?modularhome\.com\/?/gi, "ModularHome.com.")
+    .replace(/https?:\/\/(?:www\.)?modularhome\.com\/?/gi, "ModularHomes.co.uk.")
     // Strip markdown links: [label](url) -> label
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
     // Strip remaining raw URLs
     .replace(/https?:\/\/\S+/gi, "")
     // Strip hashtags: #modularhomes
     .replace(/#[a-zA-Z0-9_]+/g, "")
-    // Strip phone numbers like Call Now: 812-595-4033
+    // Strip phone numbers like Call Now: +44 (0) 20 7946 0821
     .replace(/Call Now:?\s*[\d-() ]+/gi, "")
     // Fix dangling 'at Welcome' -> 'Welcome'
     .replace(/\bat\s+Welcome\b/gi, "Welcome")
@@ -124,7 +124,7 @@ export function formatVideoMetaDescription(rawDescription?: string, videoTitle?:
   // If text became too short after stripping
   if (text.length < 30) {
     const title = (videoTitle || "modular home and cabin").replace(/#/g, "").trim();
-    text = `Watch official video tour of ${title} by ModularHome.com. Explore floor plans, turnkey pricing, and modular home features.`;
+    text = `Watch official video tour of ${title} by ModularHomes.co.uk. Explore floor plans, turnkey pricing, and modular home features.`;
   }
 
   // Truncate at word boundary to <= 155 chars
@@ -148,12 +148,12 @@ export function formatVideoMetaTitle(videoTitle: string): string {
 
   let clean = videoTitle
     .replace(/#([a-zA-Z0-9]+)/g, "$1")
-    .replace(/\s*\|\s*ModularHome\.com.*$/i, "")
+    .replace(/\s*\|\s*ModularHomes.co.uk\.com.*$/i, "")
     .replace(/\s*\|\s*Amish Modular.*$/i, "")
     .replace(/\s+/g, " ")
     .trim();
 
-  // Keep short so "{title} | ModularHome.com" stays under 60-70 characters
+  // Keep short so "{title} | ModularHomes.co.uk" stays under 60-70 characters
   if (clean.length > 55) {
     const cut = clean.substring(0, 52);
     const lastSpace = cut.lastIndexOf(" ");

@@ -28,11 +28,11 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("contact");
   if (page) {
-    const title = page.seoTitle || "Contact ModularHome.com | Architectural Design & Factory Consultations";
+    const title = page.seoTitle || "Contact ModularHomes.co.uk | Architectural Design & Factory Consultations";
     const description =
       page.metaDescription ||
       page.subtitle ||
-      "Connect with ModularHome.com licensed structural engineers, project estimators, and designers. Request a custom quote or nationwide delivery consultation.";
+      "Connect with ModularHomes.co.uk licensed structural engineers, project estimators, and designers. Request a custom quote or nationwide delivery consultation.";
     return {
       title,
       description,
@@ -50,9 +50,9 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: "Contact ModularHome.com | Architectural Design & Factory Consultations",
+    title: "Contact ModularHomes.co.uk | Architectural Design & Factory Consultations",
     description:
-      "Connect with ModularHome.com licensed structural engineers, project estimators, and designers. Request a custom quote or nationwide delivery consultation.",
+      "Connect with ModularHomes.co.uk licensed structural engineers, project estimators, and designers. Request a custom quote or nationwide delivery consultation.",
   };
 }
 
@@ -62,28 +62,28 @@ const REGIONAL_HUBS = [
     location: "Elkhart / Indianapolis, IN",
     type: "Primary Manufacturing Facility & Testing Labs",
     coverage: "Midwest, Great Lakes, & Northeast Corridor",
-    phone: "+1 (812) 595-4033",
+    phone: "+44 (0) 20 7946 0821",
   },
   {
     city: "South / Central Distribution Hub",
     location: "Dallas / Fort Worth, TX",
     type: "Regional Flatbed Logistics & Modular Assembly",
     coverage: "Texas, Gulf Coast, & Plains States",
-    phone: "+1 (812) 595-4033",
+    phone: "+44 (0) 20 7946 0821",
   },
   {
     city: "West Coast Logistics Depot",
     location: "Reno / Tahoe Corridor, NV",
     type: "High-Snow & Seismic Structural Staging",
     coverage: "California, Pacific Northwest, Mountain West",
-    phone: "+1 (812) 595-4033",
+    phone: "+44 (0) 20 7946 0821",
   },
   {
     city: "Southeast Staging Facility",
     location: "Atlanta Metro, GA",
     type: "Hurricane-Rated & High-Wind Engineering Center",
     coverage: "Florida, Georgia, Carolinas, & Mid-Atlantic",
-    phone: "+1 (812) 595-4033",
+    phone: "+44 (0) 20 7946 0821",
   },
 ];
 
@@ -94,7 +94,7 @@ const FAQS = [
   },
   {
     q: "Are your blueprints stamped for my specific county and building department?",
-    a: "Yes. Every ModularHome.com package includes state-specific and county-specific wet-stamped structural calculations engineered for your exact site coordinates, local wind velocity, snow load, and seismic category.",
+    a: "Yes. Every ModularHomes.co.uk package includes state-specific and county-specific wet-stamped structural calculations engineered for your exact site coordinates, local wind velocity, snow load, and seismic category.",
   },
   {
     q: "What is the typical manufacturing and nationwide delivery timeline?",
@@ -122,17 +122,17 @@ export default async function ContactPage() {
 
 
 
-  const phone = settings.phone || "+1 (812) 595-4033";
-  const email = settings.email || "amishbuiltbuildings@gmail.com";
+  const phone = settings.phone || "+44 (0) 20 7946 0821";
+  const email = settings.email || "hello@modularhomes.co.uk";
   const address = settings.address || "Factory Headquarters, Indiana & Nationwide Staging Facilities";
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "ModularHome.com",
-    image: "https://modularhome.com/newmodularlogo.png",
-    "@id": "https://modularhome.com/#organization",
-    url: "https://modularhome.com",
+    name: "ModularHomes.co.uk",
+    image: "https://modularhomes.co.uk/newmodularlogo.png",
+    "@id": "https://modularhomes.co.uk/#organization",
+    url: "https://modularhomes.co.uk",
     telephone: phone,
     email: email,
     priceRange: "$$$",

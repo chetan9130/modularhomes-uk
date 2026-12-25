@@ -30,13 +30,13 @@ const manrope = Manrope({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicGlobalSettings();
-  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "modularhome.com";
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "modularhomes.co.uk";
   const robots = getRobotsMetadata(host);
 
-  const title = settings.defaultSeoTitle || `${settings.companyName || "ModularHome.com"} | Modern Homes. A Smarter Way to Build.`;
-  const description = settings.defaultMetaDescription || "Explore modular homes, prefab homes, cabins, ADUs, barndominiums, floor plans and custom home options.";
+  const title = settings.defaultSeoTitle || `${settings.companyName || "ModularHomes.co.uk"} | Your Land. Your Home. Built Smarter.`;
+  const description = settings.defaultMetaDescription || "Explore modular homes, prefab house kits, barn homes, cabins, granny annexes and turnkey builds across the UK.";
   const siteUrl = PRODUCTION_CANONICAL_HOST;
-  const logoUrl = settings.logoUrl || "/newmodularlogo.png";
+  const logoUrl = settings.logoUrl && !settings.logoUrl.includes("newmodularlogo") ? settings.logoUrl : "/modularhomes-uk-logo.svg";
   const faviconUrl = settings.faviconUrl || "/favicon.png?v=4";
 
   return {
@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description,
     keywords: [
-      settings.companyName || "ModularHome.com",
+      settings.companyName || "ModularHomes.co.uk",
       "Modular Homes",
       "Prefab Homes",
       "Barndominiums",
@@ -75,13 +75,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       type: "website",
-      siteName: settings.companyName || "ModularHome.com",
+      siteName: settings.companyName || "ModularHomes.co.uk",
       images: [
         {
           url: logoUrl,
           width: 1200,
           height: 630,
-          alt: `${settings.companyName || "ModularHome.com"} Logo`,
+          alt: `${settings.companyName || "ModularHomes.co.uk"} Logo`,
         },
       ],
     },
@@ -108,7 +108,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://code.tidio.co" />
         <link rel="dns-prefetch" href="https://code.tidio.co" />
       </head>
-      <body className={`min-h-screen flex flex-col bg-white text-[#101114] antialiased selection:bg-[#fcb907] selection:text-[#101114] ${manrope.className}`}>
+      <body className={`min-h-screen flex flex-col bg-[#F7F4EE] text-[#1B2420] antialiased selection:bg-[#1C3D2E] selection:text-[#F7F4EE] ${manrope.className}`}>
         <CustomerAuthProvider>
           <CartProvider>
             <ConfirmDialogProvider>

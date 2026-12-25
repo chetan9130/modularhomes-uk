@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: CANONICAL,
-    siteName: "ModularHome.com",
+    siteName: "ModularHomes.co.uk",
     images: [{ url: IMAGE, alt: "Modular storage buildings and steel pole barns" }],
   },
   twitter: {
@@ -137,8 +137,8 @@ export default async function ModularStoragePage() {
     numberOfItems: storageProducts.length,
     publisher: {
       "@type": "Organization",
-      name: "ModularHome.com",
-      url: "https://modularhome.com",
+      name: "ModularHomes.co.uk",
+      url: "https://modularhomes.co.uk",
     },
     mainEntity: {
       "@type": "ItemList",

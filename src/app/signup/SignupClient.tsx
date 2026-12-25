@@ -120,7 +120,7 @@ function SignupFormInner() {
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
             src="/newmodularlogo.png"
-            alt="ModularHome"
+            alt="ModularHomes.co.uk"
             width={280}
             height={60}
             className="h-11 sm:h-12 w-auto mx-auto object-contain"
@@ -226,7 +226,7 @@ function SignupFormInner() {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="+1 (812) 595-4033"
+              placeholder="+44 (0) 20 7946 0821"
               className="w-full bg-gray-50 border border-gray-200 rounded-xl pl-10 pr-4 py-3 text-xs sm:text-sm text-[#101114] placeholder-gray-400 focus:bg-white focus:outline-none focus:border-[#fcb907] focus:ring-2 focus:ring-[#fcb907]/20 transition-all"
             />
           </div>

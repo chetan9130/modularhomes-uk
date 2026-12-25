@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [{ url: "/newmodularlogo.png", alt: "How Modular Construction Works" }],
       type: "website",
     },

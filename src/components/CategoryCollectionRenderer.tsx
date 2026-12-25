@@ -98,7 +98,7 @@ export default function CategoryCollectionRenderer({
             variant="button"
             label="Share Collection"
             item={{
-              title: `${title} - ModularHome.com`,
+              title: `${title} - ModularHomes.co.uk`,
               url: canonicalPath,
               description: defaultTagline,
               image: heroImage,

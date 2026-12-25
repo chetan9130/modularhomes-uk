@@ -2,31 +2,29 @@ import Link from "next/link";
 
 export default function CTASection() {
   return (
-    <section className="py-8 sm:py-14 bg-white">
-      <div className="wrap">
-        <div 
-          className="rounded-2xl sm:rounded-[22px] p-5 xs:p-7 sm:p-10 text-white flex flex-col md:flex-row md:items-center justify-between gap-5 sm:gap-6 shadow-xl relative overflow-hidden bg-center bg-cover"
-          style={{
-            backgroundImage: `linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.52) 100%), url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=80')`
-          }}
-        >
-          <div className="relative z-10 max-w-xl">
-            <h2 className="text-xl xs:text-2xl sm:text-4xl font-black text-white m-0 tracking-[-1px] leading-tight">
-              Ready to Build Your Dream Home?
-            </h2>
-            <div className="text-xs sm:text-base text-white/90 mt-1.5 sm:mt-2 font-medium">
-              Get a personalized quote and take the first step today.
-            </div>
-          </div>
+    <section
+      className="relative overflow-hidden bg-[#1C3D2E] bg-cover bg-center py-12 sm:py-16 text-white"
+      style={{
+        backgroundImage: `linear-gradient(90deg, rgba(20, 40, 31, 0.88) 0%, rgba(28, 61, 46, 0.62) 55%, rgba(20, 40, 31, 0.72) 100%), url('/images/uk-cta-countryside.jpg')`,
+      }}
+    >
+      <div className="wrap relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="max-w-xl">
+          <h2 className="font-display text-2xl xs:text-3xl sm:text-4xl lg:text-[42px] font-black text-white m-0 tracking-[-0.02em] leading-tight">
+            Ready to build on your land?
+          </h2>
+          <p className="text-xs sm:text-base text-white/90 mt-2 mb-0 font-medium">
+            Get expert advice and a tailored quote for your modular or prefab home.
+          </p>
+        </div>
 
-          <div className="relative z-10 shrink-0">
-            <Link
-              href="#quote"
-              className="bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] py-3 sm:py-3.5 px-6 sm:px-7 text-xs sm:text-base font-black rounded-[11px] w-full md:w-auto shadow-lg hover:scale-105 active:scale-98 transition-all inline-block text-center"
-            >
-              Get a Quote →
-            </Link>
-          </div>
+        <div className="shrink-0">
+          <Link
+            href="#quote"
+            className="bg-[#D4662A] hover:bg-[#B9541F] text-white py-3.5 px-7 text-sm sm:text-base font-bold rounded-lg w-full md:w-auto shadow-lg hover:shadow-xl transition-all inline-block text-center"
+          >
+            Request a Quote
+          </Link>
         </div>
       </div>
     </section>

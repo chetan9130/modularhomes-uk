@@ -32,7 +32,7 @@ export function getDefaultFromEmail(): string {
   if (process.env.RESEND_FROM_EMAIL?.trim()) {
     return process.env.RESEND_FROM_EMAIL.trim();
   }
-  const companyName = process.env.NEXT_PUBLIC_COMPANY_NAME || "ModularHome";
+  const companyName = process.env.NEXT_PUBLIC_COMPANY_NAME || "ModularHomes.co.uk";
   // Resend default sandbox sender for unverified domains
   return `${companyName} <onboarding@resend.dev>`;
 }
@@ -78,7 +78,7 @@ export async function sendResendEmail(options: SendEmailOptions): Promise<SendEm
   const replyToAddress =
     options.replyTo ||
     process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
-    "amishbuiltbuildings@gmail.com";
+    "hello@modularhomes.co.uk";
 
   if (fromAddress.includes("onboarding@resend.dev") && process.env.NODE_ENV !== "production") {
     console.info(
@@ -102,7 +102,7 @@ export async function sendResendEmail(options: SendEmailOptions): Promise<SendEm
     // Auto-fallback to Resend sandbox if custom domain is unverified
     if (sendResult.error && (sendResult.error.message.includes("not verified") || sendResult.error.message.includes("domain"))) {
       console.warn("⚠️ [Resend Domain Unverified] Retrying via sandbox sender (onboarding@resend.dev)...");
-      const companyName = process.env.NEXT_PUBLIC_COMPANY_NAME || "ModularHome";
+      const companyName = process.env.NEXT_PUBLIC_COMPANY_NAME || "ModularHomes.co.uk";
       sendResult = await resend.emails.send({
         from: `${companyName} <onboarding@resend.dev>`,
         to: options.to,

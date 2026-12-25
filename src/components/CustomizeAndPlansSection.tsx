@@ -16,106 +16,80 @@ export default function CustomizeAndPlansSection() {
   });
 
   return (
-    <section className="py-8 sm:py-14 bg-white">
+    <section className="py-10 sm:py-16 bg-white border-y border-[#E5DFD3]">
       <div className="wrap">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-stretch">
-          {/* Left: Customization Feature Card */}
-          <div className="card overflow-hidden grid grid-cols-1 sm:grid-cols-[0.9fr_1.1fr] bg-white">
-            <div className="relative min-h-[190px] xs:min-h-[220px] sm:min-h-full w-full bg-gray-100">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+          {/* Left: Architectural Floor Plan Blueprint Visual (Exact Reference Aesthetic) */}
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#F7F4EE] border border-[#E5DFD3] shadow-sm">
               <Image
-                src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
-                alt="Modern Modular Home Interior"
+                src="/images/uk-floorplan-blueprint.jpg"
+                alt="Architectural 2D modular home floor plan blueprint"
                 fill
-                sizes="(max-width: 640px) 100vw, 30vw"
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="object-cover"
               />
             </div>
-            <div className="p-4 sm:p-7 flex flex-col justify-between">
-              <div>
-                <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#101114] mb-1.5 sm:mb-2 leading-tight">
-                  Customize Your Dream Home
-                </h2>
-                <p className="text-xs sm:text-sm text-[#6b7280] leading-relaxed mb-3.5 sm:mb-4">
-                  Choose your layout, finishes and features. Our team helps create a home that fits your lifestyle and budget.
-                </p>
-                <div className="space-y-1 sm:space-y-1.5 text-xs sm:text-sm text-[#3f4650] font-semibold mb-5 sm:mb-6">
-                  <div className="flex items-center gap-2">
-                    <span className="text-emerald-600 font-black">✓</span>
-                    <span>Multiple floor plans</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-emerald-600 font-black">✓</span>
-                    <span>Premium finishes</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-emerald-600 font-black">✓</span>
-                    <span>Energy-efficient options</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-emerald-600 font-black">✓</span>
-                    <span>Expert support</span>
-                  </div>
-                </div>
-              </div>
-
-              <Link
-                href="#quote"
-                className="btn-primary w-full py-3 text-xs sm:text-sm font-extrabold rounded-[11px] text-center justify-center shadow-sm"
-              >
-                Start Customizing →
-              </Link>
-            </div>
           </div>
 
-          {/* Right: Floor Plans & House Plans */}
-          <div className="flex flex-col justify-between mt-2 sm:mt-0">
-            <div className="mb-3 sm:mb-5">
-              <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#101114] m-0">
-                Floor Plans & House Plans
+          {/* Right: Find Your Perfect House Plan & Downloadable Plans */}
+          <div className="lg:col-span-7 flex flex-col justify-between lg:pl-4 lg:border-l lg:border-[#E5DFD3]">
+            <div className="mb-5">
+              <h2 className="font-display text-2xl sm:text-4xl font-black tracking-[-0.02em] text-[#1B2420] m-0">
+                Find your perfect house plan
               </h2>
-              <p className="text-xs sm:text-sm text-[#6b7280] mt-0.5 sm:mt-1 mb-0">
-                Explore our collection of home floor plans.
+              <p className="text-xs sm:text-base text-[#5A655E] mt-1.5 mb-0 max-w-xl">
+                Browse our range of downloadable house plans for modular and prefab homes, from compact builds to family homes.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2.5 sm:gap-3.5 flex-1">
-              {plans.map((p) => (
-                <div
-                  key={p.id}
-                  className="card p-3 sm:p-4 text-center flex flex-col justify-between bg-white hover:-translate-y-1 transition-all"
-                >
-                  <div>
-                    <Link
-                      href={`/floor-plans/${p.slug}`}
-                      aria-label={`View ${p.title}`}
-                      className="block h-[115px] sm:h-[120px] rounded-[10px] border border-[#dddddd] mb-3 relative overflow-hidden"
-                    >
-                      <Image
-                        src={p.previewImage}
-                        alt={p.title}
-                        fill
-                        sizes="(max-width: 480px) 100vw, (max-width: 1024px) 30vw, 15vw"
-                        className="object-cover"
-                      />
-                    </Link>
-                    <h3 className="block text-sm sm:text-[15px] font-black text-[#101114] m-0">
-                      {p.title}
-                    </h3>
-                    <p className="text-xs text-[#6b7280] mt-0.5 mb-3 font-medium">
-                      {p.bedrooms} Bed &middot; {p.bathrooms} Bath
-                      <br />
-                      {p.squareFeet.toLocaleString("en-US")} Sq Ft
-                    </p>
-                  </div>
-
+            <div className="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-3 sm:gap-4 mb-6">
+              {plans.map((p) => {
+                const sqm = Math.round(p.squareFeet * 0.0929);
+                return (
                   <Link
+                    key={p.id}
                     href={`/floor-plans/${p.slug}`}
-                    className="btn-outline w-full py-2 px-3 text-xs font-extrabold rounded-[9px] text-center justify-center"
+                    className="rounded-xl p-3.5 border border-[#E5DFD3] bg-[#F7F4EE]/55 hover:bg-white hover:border-[#1C3D2E] hover:shadow-md transition-all flex flex-col justify-between group"
                   >
-                    View Plan →
+                    <div>
+                      <div className="block h-[96px] sm:h-[108px] rounded-lg border border-[#E5DFD3] bg-white mb-3 relative overflow-hidden">
+                        <Image
+                          src={p.previewImage}
+                          alt={p.title}
+                          fill
+                          sizes="(max-width: 480px) 100vw, (max-width: 1024px) 30vw, 15vw"
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      <h3 className="font-sans text-sm font-black text-[#1B2420] group-hover:text-[#1C3D2E] m-0 line-clamp-1">
+                        {p.title}
+                      </h3>
+                      <p className="text-[11.5px] text-[#5A655E] mt-0.5 mb-1.5 font-medium">
+                        {p.bedrooms} bedrooms &nbsp;|&nbsp; {sqm} m²
+                      </p>
+                      <div className="text-sm font-black text-[#1B2420]">
+                        From £{p.price || 495}
+                      </div>
+                    </div>
                   </Link>
-                </div>
-              ))}
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/floor-plans"
+                className="inline-flex items-center justify-center bg-[#D4662A] hover:bg-[#B9541F] text-white py-3 px-6 text-xs sm:text-sm font-bold rounded-lg shadow-sm transition-all"
+              >
+                Browse downloadable plans
+              </Link>
+              <Link
+                href="#quote"
+                className="inline-flex items-center justify-center bg-[#1C3D2E] hover:bg-[#142E22] text-white py-3 px-5 text-xs sm:text-sm font-bold rounded-lg transition-all"
+              >
+                Customize a Plan →
+              </Link>
             </div>
           </div>
         </div>

@@ -23,7 +23,7 @@ const ACCURATE_MODULAR_FINANCING_IMAGE = "https://cdn.shopify.com/s/files/1/0897
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("financing");
-  const title = page?.seoTitle || "Modular Home Financing & Loan Programs | ModularHome.com";
+  const title = page?.seoTitle || "Modular Home Financing & Loan Programs | ModularHomes.co.uk";
   const description = page?.metaDescription || "Explore flexible financing options for your modular home or prefab cabin. Construction-to-permanent loans, land-home packages, and FHA/VA options.";
   const canonical = getCanonicalUrl("/financing");
   const metaImage = page?.featuredImage || ACCURATE_MODULAR_FINANCING_IMAGE;
@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [{ url: metaImage, alt: "Modular Home Financing & Loans" }],
       type: "website",
     },
@@ -144,15 +144,15 @@ export default async function FinancingPage() {
     "@type": "WebPage",
     name: "Modular Home Financing",
     description: "Financing guides, loan structures, and construction-to-permanent mortgages for modular homes.",
-    url: "https://modularhome.com/financing",
+    url: "https://modularhomes.co.uk/financing",
     primaryImageOfPage: {
       "@type": "ImageObject",
       url: ACCURATE_MODULAR_FINANCING_IMAGE,
     },
     publisher: {
       "@type": "Organization",
-      name: "ModularHome.com",
-      logo: "https://modularhome.com/newmodularlogo.png",
+      name: "ModularHomes.co.uk",
+      logo: "https://modularhomes.co.uk/newmodularlogo.png",
     },
   };
 
@@ -229,7 +229,7 @@ export default async function FinancingPage() {
               <div className="relative aspect-[4/3] rounded-[22px] overflow-hidden border border-[#e7e9ee] shadow-2xl group">
                 <Image
                   src={ACCURATE_MODULAR_FINANCING_IMAGE}
-                  alt="Precision Factory-Built Modular Residence with Permanent Foundation — ModularHome.com Financing"
+                  alt="Precision Factory-Built Modular Residence with Permanent Foundation — ModularHomes.co.uk Financing"
                   fill
                   priority
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
@@ -382,11 +382,11 @@ export default async function FinancingPage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="tel:8125954033"
+              href="tel:+442079460821"
               className="bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider py-4 px-7 rounded-[12px] transition-all border border-white/20 inline-flex items-center gap-2"
             >
               <PhoneCall className="w-4 h-4 text-[#fcb907]" />
-              <span>Call 812-595-4033</span>
+              <span>Call +44 (0) 20 7946 0821</span>
             </a>
           </div>
         </div>

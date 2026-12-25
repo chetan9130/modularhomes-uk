@@ -45,7 +45,7 @@ export default function ForgotPasswordPage() {
         <Link href="/" className="inline-block hover:opacity-90 transition-opacity">
           <Image
             src="/newmodularlogo.png"
-            alt="ModularHome"
+            alt="ModularHomes.co.uk"
             width={280}
             height={60}
             className="h-11 sm:h-12 w-auto mx-auto object-contain"

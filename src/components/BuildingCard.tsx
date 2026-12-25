@@ -18,12 +18,13 @@ interface BuildingCardProps {
 
 export default function BuildingCard({ model, priority = false, categorySlug }: BuildingCardProps) {
   const formattedPrice = model.startingPrice && model.startingPrice > 0 
-    ? formatPrice(model.startingPrice) 
+    ? `From ${formatPrice(model.startingPrice)}` 
     : "Custom Quote";
 
   const specsList: string[] = [];
   if (model.sqft && model.sqft > 0) {
-    specsList.push(`${new Intl.NumberFormat("en-US").format(model.sqft)} sq ft`);
+    const sqm = Math.round(model.sqft * 0.0929);
+    specsList.push(`${sqm} m²`);
   } else if (model.dimensions) {
     specsList.push(model.dimensions);
   }
@@ -130,46 +131,38 @@ export default function BuildingCard({ model, priority = false, categorySlug }: 
       <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-white font-sans">
         <div>
           {isShelter && (
-            <div className="mb-1.5 inline-flex items-center gap-1.5 bg-[#0f1218] text-[#fcb907] border border-[#fcb907]/40 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs font-sans">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#fcb907] animate-pulse" />
-              <span>Subterranean • Bunker</span>
+            <div className="mb-1.5 inline-flex items-center gap-1.5 bg-[#1C3D2E] text-white text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs font-sans">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4662A] animate-pulse" />
+              <span>Subterranean • Shelter</span>
             </div>
           )}
           <Link href={modelUrl} className="block group/title">
-            <h3 className="font-sans text-base sm:text-lg font-black tracking-tight text-[#101114] group-hover/title:text-[#d97706] transition-colors line-clamp-2 min-h-[2.5rem]">
+            <h3 className="font-display text-base sm:text-lg font-black tracking-tight text-[#1B2420] group-hover/title:text-[#1C3D2E] transition-colors line-clamp-2 min-h-[2.5rem]">
               {model.name}
             </h3>
           </Link>
-          <p className="text-xs text-[#6b7280] font-medium mt-1 font-sans">
+          <p className="text-xs text-[#5A655E] font-medium mt-1 font-sans">
             {specsText}
           </p>
-          <div className="text-lg sm:text-[21px] font-black text-[#d97706] mt-2 font-sans">
+          <div className="text-lg sm:text-[19px] font-black text-[#1B2420] mt-2 font-sans">
             {formattedPrice}
           </div>
         </div>
 
-        {/* Action Buttons: View Model, Get Quote & Call Icon in ModularHome Theme */}
-        <div className="pt-2 flex items-center gap-1.5 min-w-0 font-sans">
+        {/* Twin Action Buttons: Forest Green View Home + Terracotta Get Quote */}
+        <div className="pt-2 grid grid-cols-2 gap-2 font-sans">
           <Link
             href={modelUrl}
-            className="flex-1 min-w-0 h-8.5 px-2 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#0f1218] hover:bg-[#1a202c] text-white transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
+            className="h-9 px-2 text-xs font-bold rounded-lg text-center justify-center bg-[#1C3D2E] hover:bg-[#142E22] text-white transition-all duration-200 flex items-center whitespace-nowrap"
           >
-            <span>View Details</span>
+            <span>View Home</span>
           </Link>
           <Link
             href={`/quote?model=${encodeURIComponent(model.slug || model.id)}`}
-            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] transition-all duration-200 shadow-xs flex items-center whitespace-nowrap"
+            className="h-9 px-2 text-xs font-bold rounded-lg text-center justify-center bg-[#D4662A] hover:bg-[#B9541F] text-white transition-all duration-200 flex items-center whitespace-nowrap"
           >
             <span>Get Quote</span>
           </Link>
-          <a
-            href="tel:8125954033"
-            title="Call 812-595-4033"
-            aria-label="Call 812-595-4033"
-            className="w-8.5 h-8.5 shrink-0 rounded-[8px] bg-[#0f1218] hover:bg-[#1a202c] text-[#fcb907] transition-all duration-200 shadow-xs flex items-center justify-center"
-          >
-            <Phone className="w-3.5 h-3.5" />
-          </a>
         </div>
       </div>
     </div>

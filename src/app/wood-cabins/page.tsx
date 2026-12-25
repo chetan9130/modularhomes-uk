@@ -5,7 +5,7 @@ import { headers } from "next/headers";
 import { Phone, ArrowRight, Trees } from "lucide-react";
 import { getCanonicalUrl, getRobotsMetadata } from "@/lib/seo";
 
-const TITLE = "Wood Cabins | Rustic Series Amish-Built Cabins | ModularHome.com";
+const TITLE = "Wood Cabins | Rustic Series Amish-Built Cabins | ModularHomes.co.uk";
 const DESCRIPTION =
   "Rustic Series wood cabins handcrafted by Old Order Amish builders from solid Southern Yellow Pine timber. Tiny Tim, Carrot Top, El Chapo Muchacho and Big Bertha models.";
 const CANONICAL = getCanonicalUrl("/wood-cabins");
@@ -88,7 +88,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: TITLE,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [{ url: CABINS[0].image, alt: "Rustic Series Wood Cabins" }],
       type: "website",
     },
@@ -150,8 +150,8 @@ export default function WoodCabinsPage() {
                     Get a Quote <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a
-                    href="tel:+18125954033"
-                    aria-label="Call 812-595-4033"
+                    href="tel:+442079460821"
+                    aria-label="Call +44 (0) 20 7946 0821"
                     className="inline-flex items-center justify-center px-3 rounded-xl border border-[#dfe2e7] text-[#101114] hover:bg-[#f6f7f9]"
                   >
                     <Phone className="w-4 h-4" />

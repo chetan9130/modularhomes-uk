@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = reqHeaders.get("host") || "";
   const robots = getRobotsMetadata(host);
 
-  const title = "Modular Home Blog, News & Construction Guides | ModularHome.com";
+  const title = "Modular Home Blog, News & Construction Guides | ModularHomes.co.uk";
   const description =
     "Explore comprehensive modular home building guides, cost breakdowns, factory tours, permitting advice, and architectural floor plan comparisons.";
   const canonical = getCanonicalUrl("/blogs");
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [{ url: "/newmodularlogo.png", alt: title }],
       type: "website",
     },
@@ -46,15 +46,15 @@ export default async function BlogsIndexPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "ModularHome Blog & Educational Guides",
+    "name": "ModularHomes.co.uk Blog & Educational Guides",
     "description": "Comprehensive educational guides on modular home construction, pricing, financing, land preparation, delivery, and custom floor plans.",
     "url": canonical,
     "publisher": {
       "@type": "Organization",
-      "name": "ModularHome.com",
+      "name": "ModularHomes.co.uk",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://modularhome.com/newmodularlogo.png",
+        "url": "https://modularhomes.co.uk/newmodularlogo.png",
       },
     },
     "mainEntity": {
@@ -65,7 +65,7 @@ export default async function BlogsIndexPage() {
           "@type": "ListItem",
           "position": idx + 1,
           "name": art.title,
-          "url": `https://modularhome.com/blogs/${catSlug}/${art.slug}`,
+          "url": `https://modularhomes.co.uk/blogs/${catSlug}/${art.slug}`,
         };
       }),
     },
@@ -84,7 +84,7 @@ export default async function BlogsIndexPage() {
         <div className="py-6 border-b border-[#e7e9ee] mb-8">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#d97706] mb-2">
             <BookOpen className="w-4 h-4 text-[#fcb907]" />
-            <span>ModularHome Knowledge Hub</span>
+            <span>ModularHomes.co.uk Knowledge Hub</span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-[-1.5px] text-[#101114]">
             All Blogs &amp; Construction Guides

@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("terms-of-service");
-  const title = page?.seoTitle || "Terms of Service | ModularHome.com";
-  const description = page?.metaDescription || "Read ModularHome.com's Terms of Service governing website usage, floor plan quotes, architectural blueprints, and sales agreements.";
+  const title = page?.seoTitle || "Terms of Service | ModularHomes.co.uk";
+  const description = page?.metaDescription || "Read ModularHomes.co.uk's Terms of Service governing website usage, floor plan quotes, architectural blueprints, and sales agreements.";
   const canonical = getCanonicalUrl("/terms-of-service");
 
   return {
@@ -21,8 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
-      images: [{ url: "/newmodularlogo.png", alt: "ModularHome.com Terms of Service" }],
+      siteName: "ModularHomes.co.uk",
+      images: [{ url: "/newmodularlogo.png", alt: "ModularHomes.co.uk Terms of Service" }],
       type: "website",
     },
     twitter: {
@@ -65,7 +65,7 @@ export default async function TermsOfServicePage() {
             Terms of Service
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#6b7280]">
-            Last Updated: {lastUpdated} • ModularHome.com
+            Last Updated: {lastUpdated} • ModularHomes.co.uk
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function TermsOfServicePage() {
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
           <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e7e9ee]">
             <p className="font-medium text-[#101114]">
-              Welcome to ModularHome.com. By accessing or using our website, requesting pricing quotes, downloading or uploading floor plan assets, or placing an order, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of this website.
+              Welcome to ModularHomes.co.uk. By accessing or using our website, requesting pricing quotes, downloading or uploading floor plan assets, or placing an order, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please discontinue use of this website.
             </p>
           </div>
 
@@ -93,7 +93,7 @@ export default async function TermsOfServicePage() {
               2. Floor Plans, Pricing & Quotations
             </h2>
             <p>
-              All renderings, floor plans, dimensions, and specifications displayed on ModularHome.com are architectural representations designed to illustrate potential configurations.
+              All renderings, floor plans, dimensions, and specifications displayed on ModularHomes.co.uk are architectural representations designed to illustrate potential configurations.
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-[#4b5563]">
               <li><strong>Price Estimates:</strong> Online price calculations and base model rates are estimates subject to regional site conditions, engineering customizations, local snow/wind load adjustments, and current material market indexes.</li>
@@ -106,7 +106,7 @@ export default async function TermsOfServicePage() {
               3. Intellectual Property Rights
             </h2>
             <p>
-              All content on ModularHome.com—including architectural floor plans, 3D renderings, photography, trademarks, text, code, and graphical logos—is the exclusive intellectual property of ModularHome.com and protected under United States and international copyright laws. Unauthorized reproduction, commercial redistribution, or reverse engineering of proprietary designs without prior written permission is strictly prohibited.
+              All content on ModularHomes.co.uk—including architectural floor plans, 3D renderings, photography, trademarks, text, code, and graphical logos—is the exclusive intellectual property of ModularHomes.co.uk and protected under United States and international copyright laws. Unauthorized reproduction, commercial redistribution, or reverse engineering of proprietary designs without prior written permission is strictly prohibited.
             </p>
           </div>
 
@@ -115,7 +115,7 @@ export default async function TermsOfServicePage() {
               4. Custom Floor Plan Uploads & User Submissions
             </h2>
             <p>
-              When you submit or upload sketches, blueprints, or documents via our &ldquo;Upload Floor Plan&rdquo; portal, you grant ModularHome.com a non-exclusive license to review, analyze, engineer, and generate cost estimates based on those materials. You warrant that you own or have obtained the necessary legal rights to provide any submitted plans without infringing on third-party copyrights.
+              When you submit or upload sketches, blueprints, or documents via our &ldquo;Upload Floor Plan&rdquo; portal, you grant ModularHomes.co.uk a non-exclusive license to review, analyze, engineer, and generate cost estimates based on those materials. You warrant that you own or have obtained the necessary legal rights to provide any submitted plans without infringing on third-party copyrights.
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export default async function TermsOfServicePage() {
               6. Limitation of Liability & Disclaimers
             </h2>
             <p>
-              To the maximum extent permitted by applicable law, ModularHome.com provides this website &ldquo;as is&rdquo; without warranties of any kind, whether express or implied. ModularHome.com shall not be liable for indirect, incidental, or consequential damages resulting from website downtime, third-party contractor delays, or force majeure events beyond our reasonable control.
+              To the maximum extent permitted by applicable law, ModularHomes.co.uk provides this website &ldquo;as is&rdquo; without warranties of any kind, whether express or implied. ModularHomes.co.uk shall not be liable for indirect, incidental, or consequential damages resulting from website downtime, third-party contractor delays, or force majeure events beyond our reasonable control.
             </p>
           </div>
 
@@ -157,9 +157,9 @@ export default async function TermsOfServicePage() {
               8. Contact Information
             </h2>
             <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e7e9ee] space-y-1 text-xs">
-              <div className="font-bold text-[#101114]">ModularHome.com Legal Department</div>
-              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#d97706]">amishbuiltbuildings@gmail.com</a></div>
-              <div>Headquarters Phone: +1 (812) 595-4033</div>
+              <div className="font-bold text-[#101114]">ModularHomes.co.uk Legal Department</div>
+              <div>Email: <a href="mailto:hello@modularhomes.co.uk" className="text-[#d97706]">hello@modularhomes.co.uk</a></div>
+              <div>Headquarters Phone: +44 (0) 20 7946 0821</div>
             </div>
           </div>
         </div>

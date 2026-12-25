@@ -7,7 +7,7 @@ export default function QuoteAndStepsSection() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [state, setState] = useState("Select State");
+  const [state, setState] = useState("Select UK Region");
   const [homeType, setHomeType] = useState("Select Home Type");
   const [budget, setBudget] = useState("Select Budget");
   const [details, setDetails] = useState("");
@@ -60,31 +60,31 @@ export default function QuoteAndStepsSection() {
   ];
 
   return (
-    <section className="py-8 sm:py-14 bg-[#f6f7f9]" id="quote">
+    <section className="py-10 sm:py-16 bg-[#F7F4EE]" id="quote">
       <div className="wrap">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 items-stretch">
           {/* Left Card: Custom Quote Form */}
-          <div className="card p-4 sm:p-7 bg-white">
-            <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#101114] mb-1">
+          <div className="card p-5 sm:p-7 bg-white">
+            <h2 className="font-display text-2xl sm:text-3xl font-black tracking-[-0.02em] text-[#1B2420] mb-1">
               Get Your Custom Quote
             </h2>
-            <p className="text-xs sm:text-sm text-[#6b7280] mb-4 sm:mb-5">
-              Tell us about your project and we&apos;ll get back to you with custom pricing.
+            <p className="text-xs sm:text-sm text-[#5A655E] mb-4 sm:mb-5">
+              Tell us about your plot and project and we&apos;ll get back to you with tailored UK pricing.
             </p>
 
             {isSubmitted ? (
-              <div className="p-6 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-3 animate-in fade-in">
-                <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-                <h3 className="text-lg font-black text-[#101114]">
+              <div className="p-6 bg-[#F7F4EE] border border-[#1C3D2E]/25 rounded-xl text-center space-y-3 animate-in fade-in">
+                <CheckCircle2 className="w-10 h-10 text-[#1C3D2E] mx-auto" />
+                <h3 className="font-display text-lg font-black text-[#1B2420]">
                   Quote Request Received!
                 </h3>
-                <p className="text-xs sm:text-sm text-[#3f4650] leading-relaxed max-w-sm mx-auto">
-                  Thank you! One of our modular building specialists will review your specifications and follow up within 24 hours.
+                <p className="text-xs sm:text-sm text-[#3E4943] leading-relaxed max-w-sm mx-auto">
+                  Thank you! One of our UK modular home specialists will review your specifications and follow up within 24 hours.
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsSubmitted(false)}
-                  className="btn-primary py-2 px-4 text-xs font-bold rounded-lg mt-2"
+                  className="btn-forest py-2.5 px-5 text-xs font-bold rounded-lg mt-2"
                 >
                   Submit Another Project
                 </button>
@@ -97,7 +97,7 @@ export default function QuoteAndStepsSection() {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#101114] focus:outline-none focus:border-[#fcb907] focus:ring-1 focus:ring-[#fcb907] transition-all"
+                  className="w-full p-3 sm:p-3.5 border border-[#D5CEC0] rounded-lg bg-white text-[#1B2420] focus:outline-none focus:border-[#1C3D2E] focus:ring-2 focus:ring-[#1C3D2E]/15 transition-all"
                 />
 
                 <input
@@ -106,7 +106,7 @@ export default function QuoteAndStepsSection() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#101114] focus:outline-none focus:border-[#fcb907] focus:ring-1 focus:ring-[#fcb907] transition-all"
+                  className="w-full p-3 sm:p-3.5 border border-[#D5CEC0] rounded-lg bg-white text-[#1B2420] focus:outline-none focus:border-[#1C3D2E] focus:ring-2 focus:ring-[#1C3D2E]/15 transition-all"
                 />
 
                 <input
@@ -115,65 +115,64 @@ export default function QuoteAndStepsSection() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#101114] focus:outline-none focus:border-[#fcb907] focus:ring-1 focus:ring-[#fcb907] transition-all"
+                  className="w-full p-3 sm:p-3.5 border border-[#D5CEC0] rounded-lg bg-white text-[#1B2420] focus:outline-none focus:border-[#1C3D2E] focus:ring-2 focus:ring-[#1C3D2E]/15 transition-all"
                 />
 
                 <select
                   value={state}
                   onChange={(e) => setState(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#101114] focus:outline-none focus:border-[#fcb907] focus:ring-1 focus:ring-[#fcb907] transition-all cursor-pointer"
+                  className="w-full p-3 sm:p-3.5 border border-[#D5CEC0] rounded-lg bg-white text-[#1B2420] focus:outline-none focus:border-[#1C3D2E] focus:ring-2 focus:ring-[#1C3D2E]/15 transition-all cursor-pointer"
                 >
-                  <option value="Select State">Select State</option>
-                  <option value="Texas">Texas</option>
-                  <option value="Florida">Florida</option>
-                  <option value="California">California</option>
-                  <option value="North Carolina">North Carolina</option>
-                  <option value="Tennessee">Tennessee</option>
-                  <option value="Georgia">Georgia</option>
-                  <option value="Ohio">Ohio</option>
-                  <option value="Michigan">Michigan</option>
-                  <option value="Other">Other (All 50 States)</option>
+                  <option value="Select UK Region">Select UK Region</option>
+                  <option value="South West England">South West England</option>
+                  <option value="South East England">South East England</option>
+                  <option value="Cotswolds & Midlands">Cotswolds &amp; Midlands</option>
+                  <option value="East of England">East of England</option>
+                  <option value="Yorkshire & North East">Yorkshire &amp; North East</option>
+                  <option value="North West England">North West England</option>
+                  <option value="Wales">Wales</option>
+                  <option value="Scotland">Scotland</option>
+                  <option value="Northern Ireland">Northern Ireland</option>
                 </select>
 
                 <select
                   value={homeType}
                   onChange={(e) => setHomeType(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#101114] focus:outline-none focus:border-[#fcb907] focus:ring-1 focus:ring-[#fcb907] transition-all cursor-pointer"
+                  className="w-full p-3 sm:p-3.5 border border-[#D5CEC0] rounded-lg bg-white text-[#1B2420] focus:outline-none focus:border-[#1C3D2E] focus:ring-2 focus:ring-[#1C3D2E]/15 transition-all cursor-pointer"
                 >
                   <option value="Select Home Type">Select Home Type</option>
                   <option value="Modular Home">Modular Home</option>
                   <option value="Prefab Home">Prefab Home</option>
-                  <option value="Barndominium">Barndominium</option>
-                  <option value="Cabin">Modular Cabin</option>
-                  <option value="ADU">ADU / Granny Pod</option>
-                  <option value="Tiny Home">Tiny Home</option>
-                  <option value="A-Frame">A-Frame</option>
+                  <option value="Barn Home">Barn Home</option>
+                  <option value="House Kit">House Kit</option>
+                  <option value="Cabin & Lodge">Cabin &amp; Lodge</option>
+                  <option value="Granny Annexe">Granny Annexe</option>
                 </select>
 
                 <select
                   value={budget}
                   onChange={(e) => setBudget(e.target.value)}
-                  className="w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#101114] focus:outline-none focus:border-[#fcb907] focus:ring-1 focus:ring-[#fcb907] transition-all cursor-pointer"
+                  className="w-full p-3 sm:p-3.5 border border-[#D5CEC0] rounded-lg bg-white text-[#1B2420] focus:outline-none focus:border-[#1C3D2E] focus:ring-2 focus:ring-[#1C3D2E]/15 transition-all cursor-pointer"
                 >
-                  <option value="Select Budget">Select Budget</option>
-                  <option value="Under $75K">Under $75K</option>
-                  <option value="$75K–$150K">$75K–$150K</option>
-                  <option value="$150K–$250K">$150K–$250K</option>
-                  <option value="$250K+">$250K+</option>
+                  <option value="Select Budget">Select Budget (£)</option>
+                  <option value="Under £75K">Under £75,000</option>
+                  <option value="£75K–£150K">£75,000 – £150,000</option>
+                  <option value="£150K–£250K">£150,000 – £250,000</option>
+                  <option value="£250K+">£250,000+</option>
                 </select>
 
                 <textarea
-                  placeholder="Project details, preferred size, timeline, etc."
+                  placeholder="Plot postcode, preferred size, planning status, timeline..."
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
-                  className="sm:col-span-2 w-full p-3 sm:p-3.5 border border-[#d8dce3] rounded-[9px] bg-white text-[#101114] min-h-[90px] focus:outline-none focus:border-[#fcb907] focus:ring-1 focus:ring-[#fcb907] transition-all resize-y"
+                  className="sm:col-span-2 w-full p-3 sm:p-3.5 border border-[#D5CEC0] rounded-lg bg-white text-[#1B2420] min-h-[90px] focus:outline-none focus:border-[#1C3D2E] focus:ring-2 focus:ring-[#1C3D2E]/15 transition-all resize-y"
                 />
 
                 <div className="sm:col-span-2">
-                  <label className="flex items-center gap-2 w-full p-2.5 sm:p-3 border border-dashed border-[#d8dce3] hover:border-[#fcb907] rounded-[9px] cursor-pointer text-xs text-[#6b7280] transition-colors bg-[#f8f9fa]">
-                    <UploadCloud className="w-4 h-4 text-[#d97706] shrink-0" />
+                  <label className="flex items-center gap-2 w-full p-2.5 sm:p-3 border border-dashed border-[#D5CEC0] hover:border-[#1C3D2E] rounded-lg cursor-pointer text-xs text-[#5A655E] transition-colors bg-[#F7F4EE]">
+                    <UploadCloud className="w-4 h-4 text-[#D4662A] shrink-0" />
                     <span className="truncate">
-                      {fileName ? `Attached: ${fileName}` : "Attach Blueprint or Sketches (PDF, JPG, PNG)"}
+                      {fileName ? `Attached: ${fileName}` : "Attach Architectural Drawings or Plot Sketch (PDF, JPG, PNG)"}
                     </span>
                     <input
                       type="file"
@@ -187,7 +186,7 @@ export default function QuoteAndStepsSection() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="sm:col-span-2 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] w-full py-3 sm:py-3.5 text-sm font-black rounded-[11px] shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="sm:col-span-2 bg-[#D4662A] hover:bg-[#B9541F] text-white w-full py-3 sm:py-3.5 text-sm font-bold rounded-lg shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -195,7 +194,7 @@ export default function QuoteAndStepsSection() {
                       <span>Submitting...</span>
                     </>
                   ) : (
-                    <span>Submit Quote →</span>
+                    <span>Request Free Quote →</span>
                   )}
                 </button>
               </form>
@@ -203,26 +202,26 @@ export default function QuoteAndStepsSection() {
           </div>
 
           {/* Right Card: How It Works */}
-          <div className="card p-4 sm:p-7 bg-white flex flex-col justify-between mt-2 sm:mt-0">
+          <div className="card p-5 sm:p-7 bg-white flex flex-col justify-between mt-2 sm:mt-0">
             <div>
-              <h2 className="text-xl xs:text-2xl sm:text-3xl font-black tracking-[-1px] text-[#101114] mb-1">
+              <h2 className="font-display text-2xl sm:text-3xl font-black tracking-[-0.02em] text-[#1B2420] mb-1">
                 How It Works
               </h2>
-              <p className="text-xs sm:text-sm text-[#6b7280] mb-4 sm:mb-6">
-                A simple, transparent process from start to finish.
+              <p className="text-xs sm:text-sm text-[#5A655E] mb-4 sm:mb-6">
+                A simple, transparent process from planning permission to move-in day.
               </p>
 
               {/* 5 Steps Numbered Process Grid */}
-              <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-2 mt-2 sm:mt-4">
+              <div className="grid grid-cols-2 xs:grid-cols-3 sm:grid-cols-5 gap-2.5 mt-2 sm:mt-4">
                 {steps.map((st) => (
-                  <div key={st.num} className="text-center p-2.5 sm:p-2 bg-[#f8f9fa] rounded-xl border border-[#e7e9ee] hover:border-[#fcb907]/50 transition-colors">
-                    <div className="w-[34px] sm:w-[38px] h-[34px] sm:h-[38px] rounded-full bg-[#fcb907] text-[#101114] flex items-center justify-center font-black text-xs sm:text-sm mx-auto mb-1.5 sm:mb-2 shadow-xs">
+                  <div key={st.num} className="text-center p-3 sm:p-2.5 bg-[#F7F4EE] rounded-xl border border-[#E5DFD3] hover:border-[#1C3D2E]/40 transition-colors">
+                    <div className="w-[36px] sm:w-[38px] h-[36px] sm:h-[38px] rounded-full bg-[#1C3D2E] text-white flex items-center justify-center font-black text-xs sm:text-sm mx-auto mb-2 shadow-xs">
                       {st.num}
                     </div>
-                    <h3 className="block text-xs sm:text-sm font-black text-[#101114] m-0">
+                    <h3 className="font-sans block text-xs sm:text-sm font-black text-[#1B2420] m-0">
                       {st.title}
                     </h3>
-                    <p className="text-[10px] sm:text-[11px] text-[#6b7280] mt-0.5 mb-0 font-medium">
+                    <p className="text-[10px] sm:text-[11px] text-[#5A655E] mt-0.5 mb-0 font-medium">
                       {st.desc}
                     </p>
                   </div>
@@ -231,12 +230,12 @@ export default function QuoteAndStepsSection() {
             </div>
 
             {/* Supporting Trust Note */}
-            <div className="p-3.5 sm:p-4 bg-[#f6f7f9] border border-[#e7e9ee] rounded-xl mt-5 sm:mt-6 space-y-1">
-              <div className="text-[11px] sm:text-xs font-black text-[#101114] uppercase tracking-wider">
-                Turnkey Project Delivery
+            <div className="p-4 bg-[#1C3D2E] text-white rounded-xl mt-5 sm:mt-6 space-y-1">
+              <div className="text-[11px] sm:text-xs font-extrabold text-[#F7F4EE] uppercase tracking-wider">
+                Turnkey UK Project Delivery
               </div>
-              <p className="text-[11px] sm:text-xs text-[#6b7280] leading-relaxed m-0">
-                From initial site evaluation and architectural permitting to modular factory production and crane assembly on your foundation.
+              <p className="text-[11px] sm:text-xs text-white/80 leading-relaxed m-0">
+                From initial plot appraisal and UK Building Regulations sign-off to precision factory fabrication and crane assembly on your foundations.
               </p>
             </div>
           </div>

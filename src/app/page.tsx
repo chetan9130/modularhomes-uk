@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowRight, Play, Truck, BadgeDollarSign, Wrench, Star } from "lucide-react";
+import { ArrowRight, Play, Truck, BadgePoundSterling, Wrench, Star } from "lucide-react";
 import HomeSearchBox from "@/components/HomeSearchBox";
 import CategoryGrid from "@/components/CategoryGrid";
 import HomeProductCard, { ProductItem } from "@/components/HomeProductCard";
@@ -27,8 +27,8 @@ export const revalidate = 300;
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("home");
   if (page) {
-    const title = page.seoTitle || "Modern Modular Homes & Turnkey Prefab Housing | ModularHome.com";
-    const description = page.metaDescription || page.subtitle || "ModularHome.com offers precision engineered steel modular homes, customizable floor plans, and instant turnkey quotes nationwide.";
+    const title = page.seoTitle || "Modern Modular Homes & Turnkey Prefab Housing | ModularHomes.co.uk";
+    const description = page.metaDescription || page.subtitle || "ModularHomes.co.uk offers precision engineered steel modular homes, customizable floor plans, and instant turnkey quotes nationwide.";
     return {
       title,
       description,
@@ -42,8 +42,8 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: "Modern Modular Homes & Turnkey Prefab Housing | ModularHome.com",
-    description: "ModularHome.com offers precision engineered steel modular homes, customizable floor plans, and instant turnkey quotes nationwide.",
+    title: "ModularHomes.co.uk | Your Land. Your Home. Built Smarter.",
+    description: "Explore modular homes, prefab house kits, barn homes, cabins, granny annexes and turnkey builds across the UK.",
   };
 }
 
@@ -138,44 +138,44 @@ export default async function HomePage() {
   const heroHeading = homePage?.title || settings?.defaultSeoTitle || "Precision-Engineered Modular Homes";
   const heroTagline = homePage?.subtitle || "DIRECT FACTORY BUILDER • 2026 ARCHITECTURAL MODELS";
   const heroDesc = homePage?.content || "Explore precision commercial-grade steel modular residences, downloadable blueprint kits, and turnkey prefab homes designed for superior energy efficiency and fast nationwide delivery.";
-  const heroBgImage = homePage?.featuredImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=75";
+  const heroBgImage = "/images/uk-hero-modular-home.jpg";
   const featuredHeroModel = availableHomes[0] || null;
   const budgetTiers = computeBudgetTiers(homeProducts);
   const leanDistinctProducts = toCatalogProducts(distinctProducts);
   const featuredBlogs = blogs.slice(0, 4);
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      {/* 1. COMPACT SHOP-FIRST HERO BANNER */}
+    <div className="flex flex-col min-h-screen bg-[#F7F4EE]">
+      {/* 1. COMPACT FULL-BLEED SHOP-FIRST HERO BANNER */}
       <section
-        className="text-white relative overflow-hidden bg-[#0b0f17] bg-cover bg-center pt-7 pb-14 sm:pt-9 sm:pb-16 lg:pt-10 lg:pb-16"
+        className="text-white relative overflow-hidden bg-[#10231A] bg-cover bg-center pt-7 pb-14 sm:pt-9 sm:pb-16 lg:pt-10 lg:pb-16"
         style={{
-          backgroundImage: `linear-gradient(95deg, rgba(11,15,23,0.92) 0%, rgba(11,15,23,0.75) 44%, rgba(11,15,23,0.18) 100%), url('${heroBgImage}')`,
+          backgroundImage: `linear-gradient(95deg, rgba(16,35,26,0.92) 0%, rgba(16,35,26,0.75) 44%, rgba(16,35,26,0.18) 100%), url('${heroBgImage}')`,
         }}
       >
         <div className="wrap w-full relative z-10">
           <div className="max-w-xl text-left">
             {/* Compact Eyebrow */}
-            <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#fcb907] mb-1.5">
+            <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#E67A3E] mb-1.5">
               MODERN. DURABLE. FACTORY-BUILT.
             </p>
 
             {/* Tight 2-Line Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-black tracking-[-1.2px] text-white leading-[1.06] mb-2.5 drop-shadow-sm">
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-black tracking-[-1.2px] text-white leading-[1.06] mb-2.5 drop-shadow-sm">
               Find Your Perfect
-              <span className="block text-[#fcb907]">Modular Home</span>
+              <span className="block text-[#E67A3E]">Modular Home</span>
             </h1>
 
             {/* Short Subheading */}
-            <p className="text-xs sm:text-sm md:text-[15px] text-gray-200 leading-snug max-w-md mb-4 sm:mb-5 font-medium">
-              Browse turnkey modular homes, barndominiums, cabins, ADUs, and custom kits delivered nationwide.
+            <p className="text-xs sm:text-sm md:text-[15px] text-[#F7F4EE]/90 leading-snug max-w-md mb-4 sm:mb-5 font-medium">
+              Browse turnkey modular homes, barn homes, cabins, annexes, and custom house kits delivered across the UK.
             </p>
 
             {/* Primary & Secondary CTAs */}
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
               <Link
                 href="/buildings"
-                className="inline-flex items-center justify-center gap-2 bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] py-2.5 px-5 text-xs sm:text-sm font-black rounded-lg shadow-md transition-all duration-200 group"
+                className="inline-flex items-center justify-center gap-2 bg-[#D4662A] hover:bg-[#B9541F] text-white py-2.5 px-5 text-xs sm:text-sm font-black rounded-lg shadow-md transition-all duration-200 group"
               >
                 <span>Browse Modular Homes</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform stroke-[2.5]" />
@@ -183,7 +183,7 @@ export default async function HomePage() {
 
               <Link
                 href="/videos"
-                className="inline-flex items-center justify-center gap-2 bg-[#0b0f17]/70 hover:bg-white/15 backdrop-blur-xs border border-white/35 text-white py-2.5 px-4 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200"
+                className="inline-flex items-center justify-center gap-2 bg-[#10231A]/70 hover:bg-white/15 backdrop-blur-xs border border-white/35 text-white py-2.5 px-4 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Watch Video Tours</span>
@@ -191,21 +191,21 @@ export default async function HomePage() {
             </div>
 
             {/* Inline 4-Item Trust Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-[11px] sm:text-xs text-gray-200 font-semibold max-w-xl">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-[11px] sm:text-xs text-[#F7F4EE]/90 font-semibold max-w-xl">
               <div className="flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-[#fcb907] shrink-0" />
-                <span className="leading-tight">Nationwide Delivery</span>
+                <Truck className="w-4 h-4 text-[#E67A3E] shrink-0" />
+                <span className="leading-tight">UK-Wide Delivery</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <BadgeDollarSign className="w-4 h-4 text-[#fcb907] shrink-0" />
+                <BadgePoundSterling className="w-4 h-4 text-[#E67A3E] shrink-0" />
                 <span className="leading-tight">Budget-Friendly Options</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Wrench className="w-4 h-4 text-[#fcb907] shrink-0" />
+                <Wrench className="w-4 h-4 text-[#E67A3E] shrink-0" />
                 <span className="leading-tight">Turnkey + DIY Choices</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <Star className="w-4 h-4 text-[#fcb907] shrink-0" />
+                <Star className="w-4 h-4 text-[#E67A3E] shrink-0" />
                 <span className="leading-tight">Hundreds of Models</span>
               </div>
             </div>
@@ -238,20 +238,20 @@ export default async function HomePage() {
       <NearMeSection />
 
       {/* 8. TRENDING HOMES (5-Column Product Grid) */}
-      <section className="py-12 sm:py-16 bg-[#f6f7f9]">
+      <section className="py-12 sm:py-16 bg-[#F7F4EE]">
         <div className="wrap">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#101114] m-0">
+              <h2 className="font-display text-2xl sm:text-4xl font-black tracking-[-0.02em] text-[#1B2420] m-0">
                 Trending Homes
               </h2>
-              <p className="text-sm sm:text-base text-[#6b7280] mt-1.5 mb-0">
-                Popular modular homes customers are exploring now.
+              <p className="text-sm sm:text-base text-[#5A655E] mt-1.5 mb-0">
+                Popular modular homes UK buyers are exploring right now.
               </p>
             </div>
             <Link
               href="/buildings"
-              className="text-[#d97706] hover:text-[#b45309] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto"
+              className="text-[#1C3D2E] hover:text-[#D4662A] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto transition-colors"
             >
               View Trending Homes →
             </Link>
@@ -259,14 +259,14 @@ export default async function HomePage() {
 
           {/* 5-Column Trending Grid */}
           {trendingHomes.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-4.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
               {trendingHomes.map((home) => (
                 <HomeProductCard key={home.id} product={home} />
               ))}
             </div>
           ) : (
-            <div className="text-center py-10 px-4 bg-white rounded-[14px] border border-[#e7e9ee] text-[#6b7280]">
-              <p className="text-sm font-semibold text-[#101114]">No trending models available at this moment.</p>
+            <div className="text-center py-10 px-4 bg-white rounded-xl border border-[#E5DFD3] text-[#5A655E]">
+              <p className="text-sm font-semibold text-[#1B2420]">No trending models available at this moment.</p>
               <p className="text-xs mt-1">Explore our custom blueprint and modular options.</p>
             </div>
           )}

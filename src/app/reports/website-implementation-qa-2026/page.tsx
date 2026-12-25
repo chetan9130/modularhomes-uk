@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Not Found | ModularHome.com",
+  title: "Not Found | ModularHomes.co.uk",
   robots: { index: false, follow: false },
 };
 

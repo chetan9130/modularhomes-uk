@@ -33,7 +33,7 @@ export async function generateMetadata({ searchParams }: VideosPageProps): Promi
 
   if (pageNum > totalPages && totalPages > 0) {
     return {
-      title: "Page Not Found | ModularHome.com",
+      title: "Page Not Found | ModularHomes.co.uk",
       robots: { index: false, follow: false },
     };
   }
@@ -43,10 +43,10 @@ export async function generateMetadata({ searchParams }: VideosPageProps): Promi
   let title =
     page?.seoTitle && !page.seoTitle.includes("Video Gallery & Home Tours")
       ? page.seoTitle
-      : "Modular Home & Prefab Home Video Tours | ModularHome.com";
+      : "Modular Home & Prefab Home Video Tours | ModularHomes.co.uk";
 
   if (category) {
-    title = `${category} Video Tours | ModularHome.com`;
+    title = `${category} Video Tours | ModularHomes.co.uk`;
   }
   if (pageNum > 1) {
     title = `${title} (Page ${pageNum})`;
@@ -59,7 +59,7 @@ export async function generateMetadata({ searchParams }: VideosPageProps): Promi
   if (category) canonicalParams.set("category", category);
   if (pageNum > 1) canonicalParams.set("page", pageNum.toString());
   const canonicalQuery = canonicalParams.toString();
-  const canonicalUrl = canonicalQuery ? `https://modularhome.com/videos?${canonicalQuery}` : "https://modularhome.com/videos";
+  const canonicalUrl = canonicalQuery ? `https://modularhomes.co.uk/videos?${canonicalQuery}` : "https://modularhomes.co.uk/videos";
 
   return {
     title,

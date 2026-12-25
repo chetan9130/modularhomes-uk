@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("refund-cancellation-policy");
-  const title = page?.seoTitle || "Refund & Cancellation Policy | ModularHome.com";
-  const description = page?.metaDescription || "Review ModularHome.com's Refund & Cancellation Policy regarding custom engineering deposits, manufacturing milestones, and order changes.";
+  const title = page?.seoTitle || "Refund & Cancellation Policy | ModularHomes.co.uk";
+  const description = page?.metaDescription || "Review ModularHomes.co.uk's Refund & Cancellation Policy regarding custom engineering deposits, manufacturing milestones, and order changes.";
   const canonical = getCanonicalUrl("/refund-cancellation-policy");
 
   return {
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [{ url: "/newmodularlogo.png", alt: "Refund & Cancellation Policy" }],
       type: "website",
     },
@@ -65,7 +65,7 @@ export default async function RefundCancellationPolicyPage() {
             Refund & Cancellation Policy
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#6b7280]">
-            Last Updated: {lastUpdated} • ModularHome.com
+            Last Updated: {lastUpdated} • ModularHomes.co.uk
           </p>
         </div>
       </section>
@@ -140,7 +140,7 @@ export default async function RefundCancellationPolicyPage() {
               How to Submit a Cancellation Request
             </h2>
             <p>
-              All cancellation requests must be submitted in writing via certified mail or by email to <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#d97706] font-bold underline">amishbuiltbuildings@gmail.com</a>. Approved refunds are processed back to the original method of payment within 10 to 14 business days.
+              All cancellation requests must be submitted in writing via certified mail or by email to <a href="mailto:hello@modularhomes.co.uk" className="text-[#d97706] font-bold underline">hello@modularhomes.co.uk</a>. Approved refunds are processed back to the original method of payment within 10 to 14 business days.
             </p>
           </div>
         </div>

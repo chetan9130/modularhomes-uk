@@ -378,7 +378,7 @@ export default function ContactForm() {
                 required
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                placeholder="+1 (812) 595-4033"
+                placeholder="+44 (0) 20 7946 0821"
                 className="w-full bg-[#f9fafb] border border-[#d1d5db] focus:border-[#fcb907] focus:bg-white px-3.5 py-2.5 text-xs text-[#101114] rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-[#fcb907]/20"
               />
             </div>

@@ -183,7 +183,7 @@ function LoginForm() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@modularhome.com"
+                    placeholder="admin@modularhomes.co.uk"
                     className="block w-full pl-10 pr-4 py-2.5 bg-[#f8f9fa] hover:bg-[#f1f3f6] focus:bg-white border border-gray-200 rounded-xl text-[#101114] text-xs sm:text-sm placeholder-gray-400 focus:outline-none focus:border-[#fcb907] focus:ring-2 focus:ring-[#fcb907]/20 transition-all font-medium"
                   />
                 </div>
@@ -306,7 +306,7 @@ function LoginForm() {
           className="inline-flex items-center gap-1.5 text-xs font-bold text-gray-500 hover:text-[#d97706] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Return to ModularHome.com</span>
+          <span>Return to ModularHomes.co.uk</span>
         </Link>
       </div>
     </div>
@@ -331,7 +331,7 @@ export default function AdminLoginPage() {
         <Link href="/" className="flex items-center gap-3 group">
           <Image
             src="/newmodularlogo.png"
-            alt="ModularHome Logo"
+            alt="ModularHomes.co.uk Logo"
             width={200}
             height={45}
             className="h-7 sm:h-8 md:h-9 w-auto object-contain hover:opacity-90 transition-opacity"
@@ -415,7 +415,7 @@ export default function AdminLoginPage() {
       <footer className="relative z-20 border-t border-gray-200/80 py-2.5 bg-white/90 backdrop-blur-xs shrink-0">
         <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-gray-500">
           <div>
-            © {new Date().getFullYear()} ModularHome.com Inc. All rights reserved. Executive Management System.
+            © {new Date().getFullYear()} ModularHomes.co.uk Inc. All rights reserved. Executive Management System.
           </div>
           <div className="flex items-center gap-3">
             <span className="hover:text-gray-700 transition-colors">SSL 256-Bit</span>

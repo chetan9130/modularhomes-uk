@@ -82,7 +82,7 @@ export default function AdminPagesPage() {
       ...prev,
       title: val,
       slug: prev.slug === "" || prev.slug === autoSlug.slice(0, -1) ? autoSlug : prev.slug,
-      seoTitle: prev.seoTitle === "" || prev.seoTitle === `${prev.title} | ModularHome.com` ? `${val} | ModularHome.com` : prev.seoTitle,
+      seoTitle: prev.seoTitle === "" || prev.seoTitle === `${prev.title} | ModularHomes.co.uk` ? `${val} | ModularHomes.co.uk` : prev.seoTitle,
     }));
   };
 

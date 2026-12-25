@@ -14,7 +14,7 @@ const memoryMediaAssets: any[] = [
     public_url: "/newmodularlogo.png",
     mime_type: "image/png",
     file_size: 45000,
-    alt_text: "ModularHome Official Brand Logo",
+    alt_text: "ModularHomes.co.uk Official Brand Logo",
     created_at: new Date().toISOString(),
   },
   {

@@ -66,8 +66,8 @@ function getStoredLastActivity(): number {
 }
 
 function getAdminPageTitle(pathname: string): string {
-  if (!pathname || pathname === "/admin") return "Admin Dashboard | ModularHome.com";
-  if (pathname === "/admin/login") return "Admin Sign In | ModularHome.com";
+  if (!pathname || pathname === "/admin") return "Admin Dashboard | ModularHomes.co.uk";
+  if (pathname === "/admin/login") return "Admin Sign In | ModularHomes.co.uk";
   if (pathname === "/admin/products") return "Home Models Catalog | Admin Dashboard";
   if (pathname === "/admin/products/new") return "New Home Model | Admin Dashboard";
   if (pathname.startsWith("/admin/products/")) return "Edit Home Model | Admin Dashboard";
@@ -103,7 +103,7 @@ function getAdminPageTitle(pathname: string): string {
   if (pathname === "/admin/settings/navigation") return "Navigation Menus | Admin Dashboard";
   if (pathname === "/admin/shopify") return "Shopify Catalog Sync | Admin Dashboard";
   if (pathname === "/admin/users") return "Admin Team Users | Admin Dashboard";
-  return "ModularHome.com Admin";
+  return "ModularHomes.co.uk Admin";
 }
 
 export default function AdminLayout({
@@ -529,7 +529,7 @@ export default function AdminLayout({
               <div className="bg-white/95 px-3 py-2 rounded-xl border border-white/20 shadow-xs group-hover:scale-102 transition-transform">
                 <Image
                   src="/newmodularlogo.png"
-                  alt="ModularHome Logo"
+                  alt="ModularHomes.co.uk Logo"
                   width={170}
                   height={40}
                   className="h-7 sm:h-8 w-auto object-contain"

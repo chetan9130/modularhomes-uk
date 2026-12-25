@@ -127,24 +127,24 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
 
   return (
     <>
-      <section className="py-10 sm:py-16 bg-[#f6f7f9] font-sans">
+      <section className="py-10 sm:py-16 bg-[#F7F4EE] font-sans">
         <div className="wrap">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 mb-6 sm:mb-8 font-sans">
             <div>
-              <div className="text-[11px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#d97706] mb-1.5 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#fcb907] animate-pulse"></span>
+              <div className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#1C3D2E] mb-1.5 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#D4662A] animate-pulse"></span>
                 <span>Factory &amp; Architectural Tours</span>
               </div>
-              <h2 className="font-sans text-2xl sm:text-4xl font-black tracking-[-1.2px] text-[#101114] m-0">
+              <h2 className="font-display text-2xl sm:text-4xl font-black tracking-[-0.02em] text-[#1B2420] m-0">
                 Watch Our Home Tours
               </h2>
-              <p className="font-sans text-xs sm:text-base text-[#6b7280] mt-1 sm:mt-1.5 mb-0 font-medium">
-                Take a virtual tour of modular homes, steel framing, crane deliveries, and luxury interiors.
+              <p className="font-sans text-xs sm:text-base text-[#5A655E] mt-1 sm:mt-1.5 mb-0 font-medium">
+                Take a virtual tour of modular homes, timber &amp; steel framing, crane deliveries, and bespoke interiors.
               </p>
             </div>
             <Link
               href="/videos"
-              className="font-sans text-[#d97706] hover:text-[#b45309] font-black text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group"
+              className="font-sans text-[#1C3D2E] hover:text-[#D4662A] font-extrabold text-xs sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group transition-colors"
             >
               <span>View All Videos ({totalVideosCount.toLocaleString()})</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
@@ -157,10 +157,10 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
               <div
                 key={vid.id || vid.youtubeVideoId}
                 onClick={() => setSelectedVideo(vid)}
-                className="group rounded-2xl bg-white border border-gray-200/90 hover:border-[#fcb907] overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between cursor-pointer block relative"
+                className="group rounded-xl bg-white border border-[#E5DFD3] hover:border-[#1C3D2E] overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 flex flex-col justify-between cursor-pointer block relative"
               >
                 {/* Thumbnail Container */}
-                <div className="relative h-[155px] xs:h-[170px] sm:h-[185px] lg:h-[160px] xl:h-[175px] w-full overflow-hidden bg-black">
+                <div className="relative h-[155px] xs:h-[170px] sm:h-[185px] lg:h-[160px] xl:h-[175px] w-full overflow-hidden bg-[#1B2420]">
                   <Image
                     src={vid.thumbnail}
                     alt={vid.title}
@@ -168,11 +168,11 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-108 opacity-95 group-hover:opacity-100"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1C3D2E]/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 
                   {/* Centered Play Button */}
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#fcb907] text-[#101114] flex items-center justify-center transition-all duration-300 shadow-xl group-hover:scale-115 group-hover:bg-[#e5a706]">
+                    <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#D4662A] text-white flex items-center justify-center transition-all duration-300 shadow-xl group-hover:scale-110 group-hover:bg-[#B9541F]">
                       <Play className="w-5 h-5 ml-0.5 fill-current" />
                     </div>
                   </div>
@@ -180,7 +180,7 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
                   {/* Category Badge */}
                   {vid.category && (
                     <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider bg-black/75 backdrop-blur-xs text-[#fcb907] rounded-full shadow-xs">
+                      <span className="px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#1C3D2E]/90 backdrop-blur-xs text-white rounded-full shadow-xs">
                         {vid.category}
                       </span>
                     </div>
@@ -197,14 +197,14 @@ export default function HomeVideosSection({ videos, totalCount }: HomeVideosSect
                 </div>
 
                 {/* Card Body */}
-                <div className="p-3.5 sm:p-4 bg-white border-t border-gray-100 font-sans flex-1 flex flex-col justify-between">
-                  <h3 className="font-sans text-xs sm:text-[13.5px] font-black text-[#101114] group-hover:text-[#b45309] transition-colors leading-snug line-clamp-2 min-h-[38px] sm:min-h-[42px] m-0">
+                <div className="p-3.5 sm:p-4 bg-white border-t border-[#E5DFD3] font-sans flex-1 flex flex-col justify-between">
+                  <h3 className="font-sans text-xs sm:text-[13.5px] font-bold text-[#1B2420] group-hover:text-[#1C3D2E] transition-colors leading-snug line-clamp-2 min-h-[38px] sm:min-h-[42px] m-0">
                     {vid.title}
                   </h3>
                   <div className="pt-2">
-                    <span className="font-sans text-[11.5px] font-black text-[#d97706] group-hover:text-[#b45309] inline-flex items-center gap-1.5 transition-colors">
+                    <span className="font-sans text-[11.5px] font-extrabold text-[#D4662A] group-hover:text-[#B9541F] inline-flex items-center gap-1.5 transition-colors">
                       <span>Watch Video Tour</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1.5 transition-transform stroke-[2.5]" />
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform stroke-[2.5]" />
                     </span>
                   </div>
                 </div>

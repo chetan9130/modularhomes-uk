@@ -5,7 +5,7 @@ export const revalidate = 0;
 
 export const metadata = {
   title: "YouTube Video Management | Admin Dashboard",
-  description: "Manage automated YouTube channel sync, video categories, and website visibility for ModularHome.com.",
+  description: "Manage automated YouTube channel sync, video categories, and website visibility for ModularHomes.co.uk.",
 };
 
 export default function AdminVideosPage() {

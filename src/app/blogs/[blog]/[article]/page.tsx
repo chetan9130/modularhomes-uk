@@ -48,13 +48,13 @@ export async function generateMetadata({
 }: BlogArticlePageProps): Promise<Metadata> {
   const { blog, article: articleSlug } = await params;
   if (!articleSlug || articleSlug === "undefined" || articleSlug === "null") {
-    return { title: "Article Not Found | ModularHome.com" };
+    return { title: "Article Not Found | ModularHomes.co.uk" };
   }
 
   const article = await getPublicBlogBySlug(articleSlug);
   if (!article) {
     return {
-      title: "Article Not Found | ModularHome.com",
+      title: "Article Not Found | ModularHomes.co.uk",
       robots: { index: false, follow: false },
     };
   }
@@ -64,11 +64,11 @@ export async function generateMetadata({
   const robots = getRobotsMetadata(host);
 
   const cleanTitle = formatEditorialTitle(article.title);
-  const title = article.seoTitle || `${cleanTitle} | ModularHome.com`;
+  const title = article.seoTitle || `${cleanTitle} | ModularHomes.co.uk`;
   const description =
     article.metaDescription ||
     article.excerpt ||
-    `Read complete architectural guide on ${cleanTitle} by ModularHome.com.`;
+    `Read complete architectural guide on ${cleanTitle} by ModularHomes.co.uk.`;
 
   const canonicalCategory = (article.category || blog || "modular-construction")
     .toLowerCase()
@@ -86,7 +86,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [{ url: article.image || "/newmodularlogo.png", alt: cleanTitle }],
       type: "article",
     },
@@ -194,7 +194,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   const heroImage = article.heroBackground || article.image || getHeroBackground(article.category || blog, article.title);
 
   const pullQuoteText = article.pullQuote;
-  const pullQuoteAttribution = article.pullQuoteAuthor || "ModularHome.com Insights";
+  const pullQuoteAttribution = article.pullQuoteAuthor || "ModularHomes.co.uk Insights";
 
   // Key Features list: only use customFeatures if explicitly provided
   const hasCustomFeatures = Boolean(article.customFeatures && article.customFeatures.length > 0);
@@ -220,12 +220,12 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
     dateModified: article.published_at || article.date,
     author: {
       "@type": "Organization",
-      name: article.author || "ModularHome.com",
+      name: article.author || "ModularHomes.co.uk",
     },
     publisher: {
       "@type": "Organization",
-      name: "ModularHome.com",
-      url: "https://modularhome.com",
+      name: "ModularHomes.co.uk",
+      url: "https://modularhomes.co.uk",
     },
     mainEntityOfPage: {
       "@type": "WebPage",

@@ -293,7 +293,7 @@ export default function AdminSettingsPage() {
               type="text"
               value={settings.companyName || ""}
               onChange={(e) => setSettings({ ...settings, companyName: e.target.value })}
-              placeholder="e.g. ModularHome.com"
+              placeholder="e.g. ModularHomes.co.uk"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#101114] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907] font-medium"
             />
           </div>
@@ -416,7 +416,7 @@ export default function AdminSettingsPage() {
               type="text"
               value={settings.phone || ""}
               onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
-              placeholder="e.g. +1 (812) 595-4033"
+              placeholder="e.g. +44 (0) 20 7946 0821"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#101114] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907] font-medium"
             />
             <p className="text-[11px] text-[#6b7280] mt-1">Displayed prominently in navbar header, footer, and quote pages.</p>
@@ -428,7 +428,7 @@ export default function AdminSettingsPage() {
               type="email"
               value={settings.email || ""}
               onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-              placeholder="amishbuiltbuildings@gmail.com"
+              placeholder="hello@modularhomes.co.uk"
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#101114] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907] font-medium"
             />
           </div>
@@ -605,7 +605,7 @@ export default function AdminSettingsPage() {
               rows={3}
               value={settings.footerText || ""}
               onChange={(e) => setSettings({ ...settings, footerText: e.target.value })}
-              placeholder="ModularHome.com leads the American prefabricated housing movement..."
+              placeholder="ModularHomes.co.uk leads the American prefabricated housing movement..."
               className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#101114] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907] font-medium leading-relaxed"
             />
             <p className="text-[11px] text-[#6b7280] mt-1">Appears underneath the brand logo in the website footer.</p>
@@ -659,7 +659,7 @@ export default function AdminSettingsPage() {
                 type="text"
                 value={settings.defaultSeoTitle || ""}
                 onChange={(e) => setSettings({ ...settings, defaultSeoTitle: e.target.value })}
-                placeholder="ModularHome.com | Modern Homes. A Smarter Way to Build."
+                placeholder="ModularHomes.co.uk | Modern Homes. A Smarter Way to Build."
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#101114] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907] font-medium"
               />
             </div>
@@ -707,7 +707,7 @@ export default function AdminSettingsPage() {
                 Active Sender Address
               </span>
               <span className="text-xs font-mono font-bold text-[#101114] break-all">
-                {emailInfo?.fromEmail || "ModularHome <onboarding@resend.dev>"}
+                {emailInfo?.fromEmail || "ModularHomes.co.uk <onboarding@resend.dev>"}
               </span>
             </div>
 

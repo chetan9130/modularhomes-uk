@@ -113,18 +113,18 @@ export default function FloorPlanCard({ plan, onInstantBuy }: FloorPlanCardProps
         </div>
 
         {/* Pricing & CTA */}
-        <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
+        <div className="pt-3 border-t border-[#E5DFD3] flex items-center justify-between">
           <div>
-            <div className="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">
+            <div className="text-[11px] uppercase tracking-wider text-[#5A655E] font-semibold">
               Complete Plan Set
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-stone-900">
-                ${plan.salePrice || plan.price}
+              <span className="text-2xl font-black text-[#1B2420]">
+                £{plan.salePrice || plan.price}
               </span>
               {plan.salePrice && (
-                <span className="text-sm line-through text-stone-400">
-                  ${plan.price}
+                <span className="text-sm line-through text-[#5A655E]">
+                  £{plan.price}
                 </span>
               )}
             </div>
@@ -133,7 +133,7 @@ export default function FloorPlanCard({ plan, onInstantBuy }: FloorPlanCardProps
           <div className="flex items-center gap-1.5">
             <Link
               href={`/floor-plans/${plan.slug}`}
-              className="px-2.5 py-2 text-xs font-semibold text-stone-700 bg-stone-100 hover:bg-stone-200 rounded-xl transition-colors inline-flex items-center gap-1"
+              className="px-2.5 py-2 text-xs font-bold text-white bg-[#1C3D2E] hover:bg-[#142E22] rounded-lg transition-colors inline-flex items-center gap-1"
             >
               Details
               <ArrowRight className="w-3 h-3" />
@@ -154,7 +154,7 @@ export default function FloorPlanCard({ plan, onInstantBuy }: FloorPlanCardProps
                 })
               }
               title="Add blueprint to cart"
-              className="p-2 text-stone-700 bg-stone-100 hover:bg-stone-200 hover:text-orange-600 rounded-xl transition-colors cursor-pointer"
+              className="p-2 text-[#1C3D2E] bg-[#F7F4EE] hover:bg-[#EFECE4] rounded-lg border border-[#E5DFD3] transition-colors cursor-pointer"
             >
               <ShoppingBag className="w-4 h-4" />
             </button>
@@ -163,7 +163,7 @@ export default function FloorPlanCard({ plan, onInstantBuy }: FloorPlanCardProps
               <button
                 type="button"
                 onClick={() => onInstantBuy(plan)}
-                className="px-3 py-2 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-xl shadow-sm hover:shadow-orange-600/20 transition-all inline-flex items-center gap-1 cursor-pointer"
+                className="px-3 py-2 text-xs font-bold text-white bg-[#D4662A] hover:bg-[#B9541F] rounded-lg shadow-sm transition-all inline-flex items-center gap-1 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 Buy

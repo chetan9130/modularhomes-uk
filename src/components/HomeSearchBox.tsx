@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronDown, Check, Search, MapPin, X, Building2, DollarSign, BedDouble, Bath, ShieldCheck } from "lucide-react";
+import { ChevronDown, Check, Search, MapPin, X, Building2, PoundSterling, BedDouble, Bath, ShieldCheck } from "lucide-react";
 import { HomeTypeCategoryItem } from "@/lib/publicData";
 
 export interface OptionItem {
@@ -55,25 +55,25 @@ function CustomDropdown({ label, icon, value, options, onChange }: CustomDropdow
         aria-haspopup="listbox"
         className={`w-full border rounded-[12px] p-3 sm:px-3.5 sm:py-2.5 bg-white flex flex-col justify-center text-left transition-all duration-150 cursor-pointer select-none relative ${
           open
-            ? "border-[#fcb907] ring-2 ring-[#fcb907]/25 shadow-xs"
+            ? "border-[#1C3D2E] ring-2 ring-[#1C3D2E]/20 shadow-xs"
             : isCustomSelected
-            ? "border-[#fcb907] bg-[#fffdfa]"
-            : "border-[#dfe2e7] hover:border-[#fcb907]/70"
+            ? "border-[#1C3D2E] bg-[#F7F4EE]/60"
+            : "border-[#E5DFD3] hover:border-[#1C3D2E]/60"
         }`}
       >
         <div className="flex items-center justify-between gap-1 mb-0.5 pointer-events-none">
-          <span className="flex items-center gap-1.5 text-[10.5px] font-extrabold text-[#6b7280] uppercase tracking-wider">
+          <span className="flex items-center gap-1.5 text-[10.5px] font-extrabold text-[#5A655E] uppercase tracking-wider">
             {icon}
             <span>{label}</span>
           </span>
           {isCustomSelected && (
-            <span className="w-1.5 h-1.5 rounded-full bg-[#d97706]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#D4662A]" />
           )}
         </div>
-        <div className="flex items-center justify-between font-extrabold text-sm text-[#101114]">
+        <div className="flex items-center justify-between font-extrabold text-sm text-[#1B2420]">
           <span className="truncate pr-1.5">{selectedOption?.label || value}</span>
           <ChevronDown
-            className={`w-4 h-4 text-[#fcb907] shrink-0 transition-transform duration-200 ${
+            className={`w-4 h-4 text-[#D4662A] shrink-0 transition-transform duration-200 ${
               open ? "rotate-180" : ""
             }`}
           />
@@ -83,7 +83,7 @@ function CustomDropdown({ label, icon, value, options, onChange }: CustomDropdow
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+6px)] bg-white border border-[#fcb907]/40 rounded-xl shadow-2xl z-[999] py-1.5 max-h-72 overflow-y-auto ring-1 ring-black/5 animate-in fade-in zoom-in-95 duration-150"
+          className="absolute left-0 right-0 top-[calc(100%+6px)] bg-white border border-[#E5DFD3] rounded-xl shadow-2xl z-[999] py-1.5 max-h-72 overflow-y-auto ring-1 ring-black/5 animate-in fade-in zoom-in-95 duration-150"
         >
           {options.map((option) => {
             const isSelected = option.value === value;
@@ -99,14 +99,14 @@ function CustomDropdown({ label, icon, value, options, onChange }: CustomDropdow
                 }}
                 className={`w-full text-left px-3.5 py-2 text-xs font-bold transition-colors flex items-center justify-between cursor-pointer ${
                   isSelected
-                    ? "bg-[#fcb907] text-[#101114] font-black shadow-2xs"
-                    : "text-[#1e293b] hover:bg-[#fef8ee] hover:text-[#b45309]"
+                    ? "bg-[#1C3D2E] text-white font-bold"
+                    : "text-[#1B2420] hover:bg-[#F7F4EE] hover:text-[#1C3D2E]"
                 }`}
               >
                 <div className="flex flex-col truncate pr-2">
                   <span className="truncate">{option.label}</span>
                   {option.subtitle && (
-                    <span className={`text-[10px] font-medium truncate ${isSelected ? "text-[#101114]/80" : "text-[#6b7280]"}`}>
+                    <span className={`text-[10px] font-medium truncate ${isSelected ? "text-white/75" : "text-[#5A655E]"}`}>
                       {option.subtitle}
                     </span>
                   )}
@@ -114,13 +114,13 @@ function CustomDropdown({ label, icon, value, options, onChange }: CustomDropdow
                 <div className="flex items-center gap-1.5 shrink-0 ml-2">
                   {option.count !== undefined && (
                     <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded-md ${
-                      isSelected ? "bg-black/15 text-[#101114]" : "bg-gray-100 text-[#6b7280]"
+                      isSelected ? "bg-white/20 text-white" : "bg-[#F7F4EE] text-[#5A655E]"
                     }`}>
                       {option.count}
                     </span>
                   )}
                   {isSelected && (
-                    <Check className="w-3.5 h-3.5 text-[#101114] stroke-[3]" />
+                    <Check className="w-3.5 h-3.5 text-[#D4662A] stroke-[3]" />
                   )}
                 </div>
               </button>
@@ -149,23 +149,23 @@ const DEFAULT_HOME_TYPES: OptionItem[] = [
 ];
 
 const BUDGET_OPTIONS: OptionItem[] = [
-  { label: "Any Budget", value: "Any Budget", subtitle: "All price tiers" },
-  { label: "Under $75K", value: "under-75k", subtitle: "Affordable kits & tiny homes" },
-  { label: "$75K – $150K", value: "75k-150k", subtitle: "Solid log cabins & single-family" },
-  { label: "$150K – $250K", value: "150k-250k", subtitle: "Popular barndos & ranches" },
-  { label: "$250K+", value: "250k-plus", subtitle: "Luxury multi-story estates" },
+  { label: "Any budget", value: "Any Budget", subtitle: "All price tiers" },
+  { label: "Under £75,000", value: "under-75k", subtitle: "House kits & compact annexes" },
+  { label: "£75,000 – £150,000", value: "75k-150k", subtitle: "Cabins & single-storey homes" },
+  { label: "£150,000 – £250,000", value: "150k-250k", subtitle: "Popular barn & family homes" },
+  { label: "£250,000+", value: "250k-plus", subtitle: "Bespoke multi-storey residences" },
 ];
 
 const BEDROOM_OPTIONS: OptionItem[] = [
-  { label: "Any Beds", value: "any", subtitle: "All layouts" },
-  { label: "1 Bed", value: "1", subtitle: "Studio & micro homes" },
-  { label: "2 Beds", value: "2", subtitle: "Compact & ADUs" },
-  { label: "3 Beds", value: "3", subtitle: "Family-sized residences" },
-  { label: "4+ Beds", value: "4", subtitle: "Multi-room estates" },
+  { label: "Any", value: "any", subtitle: "All layouts" },
+  { label: "1 Bedroom", value: "1", subtitle: "Studio & annexes" },
+  { label: "2 Bedrooms", value: "2", subtitle: "Compact & lodges" },
+  { label: "3 Bedrooms", value: "3", subtitle: "Family-sized homes" },
+  { label: "4+ Bedrooms", value: "4", subtitle: "Large family estates" },
 ];
 
 const BATHROOM_OPTIONS: OptionItem[] = [
-  { label: "Any Baths", value: "any", subtitle: "All floor plans" },
+  { label: "Any", value: "any", subtitle: "All floor plans" },
   { label: "1 Bath", value: "1", subtitle: "Single bathroom" },
   { label: "2 Baths", value: "2", subtitle: "Dual full bathrooms" },
   { label: "3+ Baths", value: "3", subtitle: "Multi-bath & en-suites" },
@@ -273,8 +273,8 @@ export default function HomeSearchBox({
   return (
     <section className="-mt-8 sm:-mt-10 pb-4 relative z-20">
       <div className="wrap">
-        <div className="bg-white rounded-2xl p-3.5 sm:p-4.5 shadow-[0_12px_35px_rgba(16,24,40,0.10)] border border-[#e7e9ee]">
-          {/* Compact Search Form */}
+        <div className="bg-white rounded-2xl p-3.5 sm:p-4.5 shadow-[0_12px_35px_rgba(27,36,32,0.12)] border border-[#E5DFD3]">
+          {/* Compact Floating Search Form */}
           <form
             onSubmit={handleSearch}
             className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[repeat(5,1fr)_165px] gap-2 sm:gap-2.5 items-stretch"
@@ -282,7 +282,7 @@ export default function HomeSearchBox({
             {/* 1. Home Type */}
             <CustomDropdown
               label="Home Type"
-              icon={<Building2 className="w-3 h-3 text-[#d97706]" />}
+              icon={<Building2 className="w-3 h-3 text-[#D4662A]" />}
               value={homeType}
               options={homeTypeOptions}
               onChange={setHomeType}
@@ -291,7 +291,7 @@ export default function HomeSearchBox({
             {/* 2. Budget */}
             <CustomDropdown
               label="Budget"
-              icon={<DollarSign className="w-3 h-3 text-[#d97706]" />}
+              icon={<PoundSterling className="w-3 h-3 text-[#D4662A]" />}
               value={budget}
               options={BUDGET_OPTIONS}
               onChange={setBudget}
@@ -300,7 +300,7 @@ export default function HomeSearchBox({
             {/* 3. Bedrooms */}
             <CustomDropdown
               label="Bedrooms"
-              icon={<BedDouble className="w-3 h-3 text-[#d97706]" />}
+              icon={<BedDouble className="w-3 h-3 text-[#D4662A]" />}
               value={bedrooms}
               options={BEDROOM_OPTIONS}
               onChange={setBedrooms}
@@ -309,28 +309,28 @@ export default function HomeSearchBox({
             {/* 4. Bathrooms */}
             <CustomDropdown
               label="Bathrooms"
-              icon={<Bath className="w-3 h-3 text-[#d97706]" />}
+              icon={<Bath className="w-3 h-3 text-[#D4662A]" />}
               value={bathrooms}
               options={BATHROOM_OPTIONS}
               onChange={setBathrooms}
             />
 
-            {/* 5. Location */}
+            {/* 5. Location / Postcode */}
             <div className={`border rounded-[12px] p-3 sm:px-3.5 sm:py-2.5 bg-white flex flex-col justify-center transition-all ${
               location.trim()
-                ? "border-[#fcb907] bg-[#fffdfa]"
-                : "border-[#dfe2e7] hover:border-[#fcb907]/70 focus-within:border-[#fcb907] focus-within:ring-2 focus-within:ring-[#fcb907]/25"
+                ? "border-[#1C3D2E] bg-[#F7F4EE]/60"
+                : "border-[#E5DFD3] hover:border-[#1C3D2E]/60 focus-within:border-[#1C3D2E] focus-within:ring-2 focus-within:ring-[#1C3D2E]/20"
             }`}>
               <div className="flex items-center justify-between mb-0.5">
-                <label className="flex items-center gap-1.5 text-[10.5px] font-extrabold text-[#6b7280] uppercase tracking-wider">
-                  <MapPin className="w-3 h-3 text-[#d97706]" />
-                  <span>Location</span>
+                <label className="flex items-center gap-1.5 text-[10.5px] font-extrabold text-[#5A655E] uppercase tracking-wider">
+                  <MapPin className="w-3 h-3 text-[#D4662A]" />
+                  <span>Postcode</span>
                 </label>
                 {location.trim() && (
                   <button
                     type="button"
                     onClick={() => setLocation("")}
-                    className="text-gray-400 hover:text-gray-600"
+                    className="text-[#5A655E] hover:text-[#1B2420] cursor-pointer"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -339,10 +339,10 @@ export default function HomeSearchBox({
               <div className="flex items-center gap-1.5">
                 <input
                   type="text"
-                  placeholder="Enter ZIP or State"
+                  placeholder="Enter UK Postcode"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full bg-transparent font-bold text-sm text-[#101114] focus:outline-none placeholder:text-[#9ca3af] placeholder:font-normal"
+                  className="w-full bg-transparent font-bold text-sm text-[#1B2420] focus:outline-none placeholder:text-[#7A847E] placeholder:font-normal"
                 />
               </div>
             </div>
@@ -350,7 +350,7 @@ export default function HomeSearchBox({
             {/* Search Button */}
             <button
               type="submit"
-              className="bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-black w-full h-[52px] sm:h-auto min-h-[50px] text-sm sm:text-base flex items-center justify-center gap-2 rounded-[12px] transition-all shadow-sm hover:shadow-md cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+              className="bg-[#D4662A] hover:bg-[#B9541F] text-white font-black w-full h-[52px] sm:h-auto min-h-[50px] text-sm sm:text-base flex items-center justify-center gap-2 rounded-[12px] transition-all shadow-sm hover:shadow-md cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
             >
               <span>Search Homes</span>
               <Search className="w-4 h-4 stroke-[2.5]" />
@@ -358,9 +358,9 @@ export default function HomeSearchBox({
           </form>
 
           {/* Quick Filter Suggestion Pills */}
-          <div className="mt-3 pt-2.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-[#6b7280]">
+          <div className="mt-3 pt-2.5 border-t border-[#E5DFD3]/70 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5A655E]">
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-0.5 md:flex-wrap md:overflow-visible">
-              <span className="text-[11px] font-bold text-[#6b7280] shrink-0 mr-1">
+              <span className="text-[11px] font-bold text-[#5A655E] shrink-0 mr-1">
                 Popular Searches:
               </span>
               <button
@@ -368,8 +368,8 @@ export default function HomeSearchBox({
                 onClick={() => handleQuickFilter("category", "Modular Homes")}
                 className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   homeType === "Modular Homes"
-                    ? "bg-[#fcb907] text-[#101114] font-black shadow-xs"
-                    : "bg-gray-100 hover:bg-gray-200 text-[#4b5563]"
+                    ? "bg-[#1C3D2E] text-white font-black shadow-xs"
+                    : "bg-[#F7F4EE] hover:bg-[#EFECE4] text-[#3E4943]"
                 }`}
               >
                 Modular Homes
@@ -379,19 +379,19 @@ export default function HomeSearchBox({
                 onClick={() => handleQuickFilter("category", "Barndominiums")}
                 className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   homeType === "Barndominiums"
-                    ? "bg-[#fcb907] text-[#101114] font-black shadow-xs"
-                    : "bg-gray-100 hover:bg-gray-200 text-[#4b5563]"
+                    ? "bg-[#1C3D2E] text-white font-black shadow-xs"
+                    : "bg-[#F7F4EE] hover:bg-[#EFECE4] text-[#3E4943]"
                 }`}
               >
-                Barndominiums
+                Barn Homes
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickFilter("category", "Cabins")}
                 className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   homeType === "Cabins"
-                    ? "bg-[#fcb907] text-[#101114] font-black shadow-xs"
-                    : "bg-gray-100 hover:bg-gray-200 text-[#4b5563]"
+                    ? "bg-[#1C3D2E] text-white font-black shadow-xs"
+                    : "bg-[#F7F4EE] hover:bg-[#EFECE4] text-[#3E4943]"
                 }`}
               >
                 Cabins
@@ -401,28 +401,28 @@ export default function HomeSearchBox({
                 onClick={() => handleQuickFilter("budget", "under-75k")}
                 className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   budget === "under-75k"
-                    ? "bg-[#fcb907] text-[#101114] font-black shadow-xs"
-                    : "bg-gray-100 hover:bg-gray-200 text-[#4b5563]"
+                    ? "bg-[#1C3D2E] text-white font-black shadow-xs"
+                    : "bg-[#F7F4EE] hover:bg-[#EFECE4] text-[#3E4943]"
                 }`}
               >
-                Under $75K
+                Under £75K
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickFilter("beds", "3")}
                 className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   bedrooms === "3"
-                    ? "bg-[#fcb907] text-[#101114] font-black shadow-xs"
-                    : "bg-gray-100 hover:bg-gray-200 text-[#4b5563]"
+                    ? "bg-[#1C3D2E] text-white font-black shadow-xs"
+                    : "bg-[#F7F4EE] hover:bg-[#EFECE4] text-[#3E4943]"
                 }`}
               >
                 3 Bedrooms
               </button>
             </div>
 
-            <div className="flex items-center justify-center md:justify-end gap-1.5 text-[11.5px] font-bold text-[#4b5563] pt-2 md:pt-0 border-t md:border-t-0 border-gray-100 shrink-0 w-full md:w-auto">
-              <ShieldCheck className="w-4 h-4 text-[#d97706] shrink-0" />
-              <span>50-State IRC Certified &amp; Turnkey Delivery</span>
+            <div className="flex items-center justify-center md:justify-end gap-1.5 text-[11.5px] font-bold text-[#3E4943] pt-2 md:pt-0 border-t md:border-t-0 border-[#E5DFD3]/70 shrink-0 w-full md:w-auto">
+              <ShieldCheck className="w-4 h-4 text-[#D4662A] shrink-0" />
+              <span>UK Building Regs Certified &amp; Turnkey Delivery</span>
             </div>
           </div>
         </div>

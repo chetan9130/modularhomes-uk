@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("models");
   if (page) {
-    const title = page.seoTitle || `${page.title} | ModularHome.com`;
+    const title = page.seoTitle || `${page.title} | ModularHomes.co.uk`;
     const description = page.metaDescription || page.subtitle || "Browse our complete catalog of modular homes, prefabs, barndominiums, cabins, ADUs, and custom floor plans with transparent pricing.";
     return {
       title,
@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: "Floor Plans & Home Catalog | ModularHome.com",
+    title: "Floor Plans & Home Catalog | ModularHomes.co.uk",
     description: "Browse our complete catalog of modular homes, prefabs, barndominiums, cabins, ADUs, and custom floor plans with transparent pricing and customizable specs.",
     alternates: { canonical: getCanonicalUrl("/models") },
   };

@@ -59,52 +59,47 @@ export default function CategoryGrid({ categories, collections }: CategoryGridPr
   }
 
   return (
-    <section className="pt-4 pb-10 sm:pt-5 sm:pb-12 bg-white">
+    <section className="pt-4 pb-10 sm:pt-6 sm:pb-12 bg-[#F7F4EE]">
       <div className="wrap">
-        <div className="relative flex flex-col sm:flex-row items-center justify-center gap-2 mb-5 sm:mb-6 font-sans">
-          <div className="flex items-center justify-center gap-3 w-full">
-            <span className="hidden md:block h-px w-16 lg:w-24 bg-[#e7e9ee]" />
-            <h2 className="font-sans text-xl sm:text-3xl font-black tracking-[-0.8px] text-[#101114] m-0 text-center">
-              Explore <span className="italic text-[#d97706]">Modular Home Styles</span>
-            </h2>
-            <span className="hidden md:block h-px w-16 lg:w-24 bg-[#e7e9ee]" />
-          </div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5 sm:mb-6">
+          <h2 className="font-display text-2xl sm:text-4xl font-black tracking-[-0.02em] text-[#1B2420] m-0">
+            Shop by home type
+          </h2>
           <Link
             href="/buildings"
-            className="sm:absolute sm:right-0 font-sans text-[#4b5563] hover:text-[#d97706] font-bold text-xs hover:underline whitespace-nowrap flex items-center gap-1 group"
+            className="font-sans text-[#1C3D2E] hover:text-[#D4662A] font-bold text-xs sm:text-sm hover:underline whitespace-nowrap flex items-center gap-1 group transition-colors"
           >
             <span>All home categories ({displayItems.length})</span>
             <span className="group-hover:translate-x-0.5 transition-transform">→</span>
           </Link>
         </div>
 
-        {/* 10 Canonical Category Cards 5-Column Grid */}
+        {/* Category Cards Grid with Signature Forest Green Bottom Label Bar */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 font-sans">
           {displayItems.map((cat) => (
             <Link
               key={cat.id}
               href={cat.href}
-              className="group rounded-2xl bg-white border border-gray-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1.5 active:scale-[0.98] transition-all duration-300 block"
+              className="group rounded-xl bg-white border border-[#E5DFD3] overflow-hidden shadow-xs hover:shadow-lg hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 block"
             >
-              <div className="relative h-[120px] xs:h-[135px] sm:h-[155px] w-full overflow-hidden bg-gray-100">
+              <div className="relative h-[125px] xs:h-[140px] sm:h-[160px] w-full overflow-hidden bg-[#EFECE4]">
                 <Image
                   src={cat.image}
                   alt={cat.name}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-              </div>
-              <div className="p-3 sm:p-3.5 bg-white flex items-center justify-between gap-2 border-t border-gray-100">
-                <h3 className="font-sans text-xs sm:text-[13.5px] font-bold text-[#101114] group-hover:text-[#b45309] transition-colors m-0 truncate tracking-tight">
-                  {cat.name}
-                </h3>
                 {typeof cat.productCount === "number" && cat.productCount > 0 && (
-                  <span className="font-sans text-[10px] sm:text-[11px] font-bold text-[#6b7280] bg-gray-100 group-hover:bg-[#fcb907]/20 group-hover:text-[#926002] px-2 py-0.5 rounded-full shrink-0 transition-colors">
-                    ({cat.productCount})
+                  <span className="absolute top-2.5 right-2.5 font-sans text-[10px] font-bold text-white bg-[#1C3D2E]/85 backdrop-blur-xs px-2 py-0.5 rounded-full">
+                    {cat.productCount}
                   </span>
                 )}
+              </div>
+              <div className="py-2.5 px-3 bg-[#1C3D2E] group-hover:bg-[#142E22] transition-colors flex items-center justify-center text-center">
+                <h3 className="font-sans text-xs sm:text-[13.5px] font-bold text-white m-0 truncate tracking-tight">
+                  {cat.name}
+                </h3>
               </div>
             </Link>
           ))}

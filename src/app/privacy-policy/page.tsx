@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("privacy-policy");
-  const title = page?.seoTitle || "Privacy Policy | ModularHome.com";
-  const description = page?.metaDescription || "Read ModularHome.com's Privacy Policy to learn how we protect your personal information, quote requests, and browsing data.";
+  const title = page?.seoTitle || "Privacy Policy | ModularHomes.co.uk";
+  const description = page?.metaDescription || "Read ModularHomes.co.uk's Privacy Policy to learn how we protect your personal information, quote requests, and browsing data.";
   const canonical = getCanonicalUrl("/privacy-policy");
 
   return {
@@ -21,8 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
-      images: [{ url: "/newmodularlogo.png", alt: "ModularHome.com Privacy Policy" }],
+      siteName: "ModularHomes.co.uk",
+      images: [{ url: "/newmodularlogo.png", alt: "ModularHomes.co.uk Privacy Policy" }],
       type: "website",
     },
     twitter: {
@@ -65,7 +65,7 @@ export default async function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#6b7280]">
-            Last Updated: {lastUpdated} • ModularHome.com
+            Last Updated: {lastUpdated} • ModularHomes.co.uk
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function PrivacyPolicyPage() {
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
           <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e7e9ee]">
             <p className="font-medium text-[#101114]">
-              ModularHome.com (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to safeguarding your personal privacy. This Privacy Policy outlines how we collect, use, disclose, and secure your information when you browse our website, request floor plan quotes, upload custom floor plans, or interact with our sales and customer care teams.
+              ModularHomes.co.uk (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to safeguarding your personal privacy. This Privacy Policy outlines how we collect, use, disclose, and secure your information when you browse our website, request floor plan quotes, upload custom floor plans, or interact with our sales and customer care teams.
             </p>
           </div>
 
@@ -145,7 +145,7 @@ export default async function PrivacyPolicyPage() {
               6. Your Privacy Rights (CCPA / GDPR)
             </h2>
             <p>
-              Depending on your state or jurisdiction of residence, you may have the right to request access to the personal data we hold about you, request corrections or deletion, or opt-out of marketing communications. To exercise your privacy rights, email us at <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#d97706] font-bold underline">amishbuiltbuildings@gmail.com</a>.
+              Depending on your state or jurisdiction of residence, you may have the right to request access to the personal data we hold about you, request corrections or deletion, or opt-out of marketing communications. To exercise your privacy rights, email us at <a href="mailto:hello@modularhomes.co.uk" className="text-[#d97706] font-bold underline">hello@modularhomes.co.uk</a>.
             </p>
           </div>
 
@@ -154,9 +154,9 @@ export default async function PrivacyPolicyPage() {
               7. Contact Our Privacy Officer
             </h2>
             <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e7e9ee] space-y-1 text-xs">
-              <div className="font-bold text-[#101114]">ModularHome.com Privacy Team</div>
-              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#d97706]">amishbuiltbuildings@gmail.com</a></div>
-              <div>Phone: +1 (812) 595-4033</div>
+              <div className="font-bold text-[#101114]">ModularHomes.co.uk Privacy Team</div>
+              <div>Email: <a href="mailto:hello@modularhomes.co.uk" className="text-[#d97706]">hello@modularhomes.co.uk</a></div>
+              <div>Phone: +44 (0) 20 7946 0821</div>
             </div>
           </div>
         </div>

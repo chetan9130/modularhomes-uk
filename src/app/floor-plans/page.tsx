@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("floor-plans");
   if (page) {
-    const title = page.seoTitle || `${page.title} | ModularHome.com`;
+    const title = page.seoTitle || `${page.title} | ModularHomes.co.uk`;
     const description = page.metaDescription || page.subtitle || "Download builder-grade floor plans, structural framing plans, and CAD drawings for modular homes, cabins, ADUs, and barndominiums.";
     return {
       title,
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: "Architectural Floor Plans & Construction Blueprints | ModularHome.com",
+    title: "Architectural Floor Plans & Construction Blueprints | ModularHomes.co.uk",
     description: "Download builder-grade floor plans, structural framing plans, and CAD drawings for modular homes, cabins, ADUs, and barndominiums.",
   };
 }

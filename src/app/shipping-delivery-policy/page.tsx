@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("shipping-delivery-policy");
-  const title = page?.seoTitle || "Shipping & Delivery Policy | ModularHome.com";
-  const description = page?.metaDescription || "Review ModularHome.com's Shipping & Delivery Policy detailing oversized transport, state DOT permits, escort requirements, and delivery day staging.";
+  const title = page?.seoTitle || "Shipping & Delivery Policy | ModularHomes.co.uk";
+  const description = page?.metaDescription || "Review ModularHomes.co.uk's Shipping & Delivery Policy detailing oversized transport, state DOT permits, escort requirements, and delivery day staging.";
   const canonical = getCanonicalUrl("/shipping-delivery-policy");
 
   return {
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [{ url: "/newmodularlogo.png", alt: "Shipping & Delivery Policy" }],
       type: "website",
     },
@@ -65,7 +65,7 @@ export default async function ShippingDeliveryPolicyPage() {
             Shipping & Delivery Policy
           </h1>
           <p className="mt-2 text-xs sm:text-sm text-[#6b7280]">
-            Last Updated: {lastUpdated} • ModularHome.com
+            Last Updated: {lastUpdated} • ModularHomes.co.uk
           </p>
         </div>
       </section>
@@ -75,7 +75,7 @@ export default async function ShippingDeliveryPolicyPage() {
         <div className="wrap max-w-4xl space-y-8 text-xs sm:text-sm text-[#374151] leading-relaxed">
           <div className="p-4 sm:p-5 rounded-[14px] bg-[#f8f9fa] border border-[#e7e9ee]">
             <p className="font-medium text-[#101114]">
-              ModularHome.com coordinates freight transport of modular residences and building kits across the continental United States. This policy outlines transport responsibilities, oversize DOT permits, site accessibility requirements, and delivery day staging protocols.
+              ModularHomes.co.uk coordinates freight transport of modular residences and building kits across the continental United States. This policy outlines transport responsibilities, oversize DOT permits, site accessibility requirements, and delivery day staging protocols.
             </p>
           </div>
 
@@ -134,9 +134,9 @@ export default async function ShippingDeliveryPolicyPage() {
               6. Freight Questions & Support
             </h2>
             <div className="p-4 bg-[#f8f9fa] rounded-[12px] border border-[#e7e9ee] space-y-1 text-xs">
-              <div className="font-bold text-[#101114]">ModularHome.com Logistics Dispatch</div>
-              <div>Email: <a href="mailto:amishbuiltbuildings@gmail.com" className="text-[#d97706]">amishbuiltbuildings@gmail.com</a></div>
-              <div>Direct Dispatch Hotline: +1 (812) 595-4033</div>
+              <div className="font-bold text-[#101114]">ModularHomes.co.uk Logistics Dispatch</div>
+              <div>Email: <a href="mailto:hello@modularhomes.co.uk" className="text-[#d97706]">hello@modularhomes.co.uk</a></div>
+              <div>Direct Dispatch Hotline: +44 (0) 20 7946 0821</div>
             </div>
           </div>
         </div>

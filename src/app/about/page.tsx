@@ -31,8 +31,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("about");
-  const title = page?.seoTitle || "About Modular Homes & ModularHome.com | Modern Prefab Guide";
-  const description = page?.metaDescription || "Learn what modular homes are, how factory precision construction works, the key differences between modular, manufactured, and traditional site-built homes, and why ModularHome.com is America's leading modern housing marketplace.";
+  const title = page?.seoTitle || "About Modular Homes & ModularHomes.co.uk | Modern Prefab Guide";
+  const description = page?.metaDescription || "Learn what modular homes are, how factory precision construction works, the key differences between modular, manufactured, and traditional site-built homes, and why ModularHomes.co.uk is America's leading modern housing marketplace.";
   const canonical = page?.canonicalUrl || getCanonicalUrl("/about");
 
   return {
@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: page?.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/newmodularlogo.png" }],
       type: "website",
     },
@@ -60,7 +60,7 @@ export default async function AboutPage() {
   const page = await getPublicPageBySlug("about");
 
   // High-performance, comprehensive About Us & Modular Housing Knowledge Center
-  const heroBadge = "ModularHome.com • The Modern Housing Marketplace";
+  const heroBadge = "ModularHomes.co.uk • The Modern Housing Marketplace";
   const heroTitle = "THE FUTURE OF HOME BUILDING IS MODULAR.";
   const heroSubtitle = "Factory precision engineering, modern architectural design, and 30–50% faster build times across America.";
   const heroImage = page?.featuredImage || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80";
@@ -85,7 +85,7 @@ export default async function AboutPage() {
     },
     {
       q: "Can I customize a modular home floor plan?",
-      a: "Absolutely. At ModularHome.com, almost every floor plan can be customized. You can reconfigure bedroom and bathroom layouts, adjust ceiling heights, add covered porches or attached garages, upgrade kitchen islands, choose custom siding and metal roofing, and select interior finishes to match your exact vision."
+      a: "Absolutely. At ModularHomes.co.uk, almost every floor plan can be customized. You can reconfigure bedroom and bathroom layouts, adjust ceiling heights, add covered porches or attached garages, upgrade kitchen islands, choose custom siding and metal roofing, and select interior finishes to match your exact vision."
     },
     {
       q: "Do modular homes have superior energy efficiency?",
@@ -98,29 +98,29 @@ export default async function AboutPage() {
     "@graph": [
       {
         "@type": "AboutPage",
-        "@id": "https://modularhome.com/about#webpage",
-        "url": "https://modularhome.com/about",
-        "name": "About Modular Homes & ModularHome.com",
+        "@id": "https://modularhomes.co.uk/about#webpage",
+        "url": "https://modularhomes.co.uk/about",
+        "name": "About Modular Homes & ModularHomes.co.uk",
         "description": "Comprehensive guide to modular homes, factory precision construction methods, and modern prefabricated housing solutions.",
         "isPartOf": {
           "@type": "WebSite",
-          "@id": "https://modularhome.com/#website",
-          "name": "ModularHome.com",
-          "url": "https://modularhome.com"
+          "@id": "https://modularhomes.co.uk/#website",
+          "name": "ModularHomes.co.uk",
+          "url": "https://modularhomes.co.uk"
         }
       },
       {
         "@type": "Organization",
-        "@id": "https://modularhome.com/#organization",
-        "name": "ModularHome.com",
-        "url": "https://modularhome.com",
-        "logo": "https://modularhome.com/newmodularlogo.png",
-        "telephone": "+1-812-595-4033",
+        "@id": "https://modularhomes.co.uk/#organization",
+        "name": "ModularHomes.co.uk",
+        "url": "https://modularhomes.co.uk",
+        "logo": "https://modularhomes.co.uk/newmodularlogo.png",
+        "telephone": "+1-+44 (0) 20 7946 0821",
         "description": "America's premier marketplace for modular homes, prefab cabins, modern barndominiums, and engineered house kits."
       },
       {
         "@type": "FAQPage",
-        "@id": "https://modularhome.com/about#faq",
+        "@id": "https://modularhomes.co.uk/about#faq",
         "mainEntity": faqs.map(faq => ({
           "@type": "Question",
           "name": faq.q,
@@ -160,7 +160,7 @@ export default async function AboutPage() {
               </p>
 
               <p className="text-sm sm:text-base text-[#4b5563] leading-relaxed max-w-2xl font-body">
-                ModularHome.com is the nation’s leading marketplace connecting homeowners, landowners, and commercial developers with certified modular manufacturers and turnkey builders. We replace the stress, weather delays, and unpredictability of traditional construction with climate-controlled indoor precision, guaranteed upfront pricing, and nationwide delivery.
+                ModularHomes.co.uk is the nation’s leading marketplace connecting homeowners, landowners, and commercial developers with certified modular manufacturers and turnkey builders. We replace the stress, weather delays, and unpredictability of traditional construction with climate-controlled indoor precision, guaranteed upfront pricing, and nationwide delivery.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -192,7 +192,7 @@ export default async function AboutPage() {
               <div className="relative aspect-[4/3] rounded-[24px] overflow-hidden border border-[#e7e9ee] shadow-2xl">
                 <Image
                   src={heroImage}
-                  alt="Precision Engineered Modular Home by ModularHome.com"
+                  alt="Precision Engineered Modular Home by ModularHomes.co.uk"
                   fill
                   priority
                   className="object-cover"
@@ -331,7 +331,7 @@ export default async function AboutPage() {
                       Feature / Standard
                     </th>
                     <th className="py-4.5 px-6 text-xs font-black uppercase tracking-wider text-[#b45309] bg-amber-50/70 border-x border-amber-200 w-1/3">
-                      ⭐ Modular Homes (ModularHome.com)
+                      ⭐ Modular Homes (ModularHomes.co.uk)
                     </th>
                     <th className="py-4.5 px-6 text-xs font-bold uppercase tracking-wider text-[#6b7280] w-1/5">
                       Manufactured (HUD / Mobile)
@@ -753,11 +753,11 @@ export default async function AboutPage() {
             </Link>
 
             <a
-              href="tel:8125954033"
+              href="tel:+442079460821"
               className="px-8 py-4 rounded-xl bg-transparent hover:bg-white/5 text-stone-300 hover:text-white font-bold text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2"
             >
               <PhoneCall className="w-4 h-4 text-[#fcb907]" />
-              <span>Call 812-595-4033</span>
+              <span>Call +44 (0) 20 7946 0821</span>
             </a>
           </div>
         </div>

@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("warranty");
-  const title = page?.seoTitle || "10-Year Structural Warranty & Homeowner Guarantee | ModularHome.com";
+  const title = page?.seoTitle || "10-Year Structural Warranty & Homeowner Guarantee | ModularHomes.co.uk";
   const description = page?.metaDescription || "Learn about our comprehensive 10-year major structural warranty, 2-year mechanical protection, and 1-year fit-and-finish homeowner guarantee.";
   const canonical = getCanonicalUrl("/warranty");
 
@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [{ url: "/newmodularlogo.png", alt: "Modular Home Warranty Coverage" }],
       type: "website",
     },
@@ -93,7 +93,7 @@ const CLAIM_STEPS = [
   {
     num: "2",
     title: "Submit Claim Ticket",
-    desc: "Email our Customer Care team at amishbuiltbuildings@gmail.com with your original build contract number and property address.",
+    desc: "Email our Customer Care team at hello@modularhomes.co.uk with your original build contract number and property address.",
   },
   {
     num: "3",
@@ -114,11 +114,11 @@ export default async function WarrantyPage() {
     "@type": "WebPage",
     name: "Modular Home Warranty Coverage",
     description: "10-year structural warranty and homeowner protection policies for modular residences.",
-    url: "https://modularhome.com/warranty",
+    url: "https://modularhomes.co.uk/warranty",
     publisher: {
       "@type": "Organization",
-      name: "ModularHome.com",
-      logo: "https://modularhome.com/newmodularlogo.png",
+      name: "ModularHomes.co.uk",
+      logo: "https://modularhomes.co.uk/newmodularlogo.png",
     },
   };
 
@@ -149,7 +149,7 @@ export default async function WarrantyPage() {
             10-Year Structural Warranty & Guarantee
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#6b7280] max-w-2xl mx-auto leading-relaxed">
-            Every home manufactured through ModularHome.com is backed by our multi-tiered warranty coverage, protecting your investment with absolute peace of mind.
+            Every home manufactured through ModularHomes.co.uk is backed by our multi-tiered warranty coverage, protecting your investment with absolute peace of mind.
           </p>
         </div>
       </section>
@@ -257,7 +257,7 @@ export default async function WarrantyPage() {
           </p>
           <div className="pt-2 flex flex-wrap justify-center gap-3">
             <a
-              href="mailto:amishbuiltbuildings@gmail.com"
+              href="mailto:hello@modularhomes.co.uk"
               className="bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] font-black text-xs uppercase tracking-wider py-3.5 px-6 rounded-[10px] transition-all flex items-center gap-2"
             >
               <Mail className="w-4 h-4" />

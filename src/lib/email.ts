@@ -10,7 +10,7 @@ export function getAdminEmail(): string {
   return (
     process.env.ADMIN_EMAIL?.trim() ||
     process.env.ADMIN_NOTIFICATION_EMAIL?.trim() ||
-    "amishbuiltbuildings@gmail.com"
+    "hello@modularhomes.co.uk"
   );
 }
 
@@ -28,7 +28,7 @@ export function getAppBaseUrl(): string {
   const url =
     process.env.NEXT_PUBLIC_APP_URL?.trim() ||
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (process.env.NODE_ENV === "production" ? "https://modularhome.com" : "http://localhost:3000");
+    (process.env.NODE_ENV === "production" ? "https://modularhomes.co.uk" : "http://localhost:3000");
   return url.replace(/\/$/, "");
 }
 
@@ -125,7 +125,7 @@ export function wrapNotificationHtml(options: {
               <!-- Footer -->
               <div style="color: #9ca3af; font-size: 11px; margin-top: 28px; border-top: 1px solid #e5e7eb; padding-top: 16px; text-align: center;">
                 <p style="margin: 0;">
-                  ModularHome.com Automated Admin Alert System • Sent at ${new Date().toUTCString()}
+                  ModularHomes.co.uk Automated Admin Alert System • Sent at ${new Date().toUTCString()}
                 </p>
               </div>
             </td>

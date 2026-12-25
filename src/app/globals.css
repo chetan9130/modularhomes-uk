@@ -1,21 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-r: #d97706;
-  --color-r-hover: #b45309;
-  --color-gold: #fcb907;
-  --color-gold-hover: #e5a706;
-  --color-ink: #101114;
-  --color-muted: #6b7280;
-  --color-line: #e7e9ee;
-  --color-soft: #f6f7f9;
-  --color-brand-gold: #fcb907;
-  --color-brand-amber: #d97706;
-  --color-brand-darkamber: #b45309;
-  --color-brand-darktext: #101114;
-  --color-brand-cream: #fbfbf9;
+  --color-r: #D4662A;
+  --color-r-hover: #B9541F;
+  --color-gold: #D4662A;
+  --color-gold-hover: #B9541F;
+  --color-forest: #1C3D2E;
+  --color-forest-hover: #142E22;
+  --color-forest-dark: #132A1F;
+  --color-terracotta: #D4662A;
+  --color-terracotta-hover: #B9541F;
+  --color-cream: #F7F4EE;
+  --color-cream-soft: #EFECE4;
+  --color-ink: #1B2420;
+  --color-muted: #5A655E;
+  --color-line: #E5DFD3;
+  --color-soft: #F7F4EE;
+  --color-brand-gold: #D4662A;
+  --color-brand-amber: #D4662A;
+  --color-brand-darkamber: #B9541F;
+  --color-brand-forest: #1C3D2E;
+  --color-brand-darktext: #1B2420;
+  --color-brand-cream: #F7F4EE;
   --color-brand-white: #ffffff;
-  --color-brand-mutedtext: #6b7280;
+  --color-brand-mutedtext: #5A655E;
 
   --font-serif: var(--font-playfair-next), "Playfair Display", Georgia, serif;
   --font-heading: var(--font-playfair-next), "Playfair Display", Georgia, serif;
@@ -29,16 +37,19 @@
 :root {
   --font-playfair: var(--font-playfair-next), "Playfair Display", Georgia, serif;
   --font-manrope: var(--font-manrope-next), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --r: #d97706;
-  --r-hover: #b45309;
-  --gold: #fcb907;
-  --gold-hover: #e5a706;
-  --ink: #101114;
-  --muted: #6b7280;
-  --line: #e7e9ee;
-  --soft: #f6f7f9;
-  --radius: 18px;
-  --shadow: 0 12px 35px rgba(16, 24, 40, 0.08);
+  --r: #D4662A;
+  --r-hover: #B9541F;
+  --gold: #D4662A;
+  --gold-hover: #B9541F;
+  --forest: #1C3D2E;
+  --forest-hover: #142E22;
+  --cream: #F7F4EE;
+  --ink: #1B2420;
+  --muted: #5A655E;
+  --line: #E5DFD3;
+  --soft: #F7F4EE;
+  --radius: 14px;
+  --shadow: 0 8px 26px rgba(27, 36, 32, 0.06);
 }
 
 /* Universal Base: All text defaults to Manrope */
@@ -94,7 +105,7 @@ em {
 
 body {
   margin: 0;
-  background-color: #ffffff;
+  background-color: #F7F4EE;
   color: var(--ink);
   overflow-x: hidden;
   max-width: 100vw;
@@ -177,10 +188,10 @@ h6 *,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
-  background-color: var(--r);
+  border-radius: 10px;
+  background-color: #D4662A;
   color: #ffffff;
-  padding: 14px 22px;
+  padding: 13px 22px;
   font-weight: 800;
   font-size: 14px;
   transition: all 0.2s ease;
@@ -189,7 +200,27 @@ h6 *,
 }
 
 .btn-primary:hover {
-  background-color: var(--r-hover);
+  background-color: #B9541F;
+  transform: translateY(-1px);
+}
+
+.btn-forest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: #1C3D2E;
+  color: #ffffff;
+  padding: 13px 22px;
+  font-weight: 800;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 0;
+}
+
+.btn-forest:hover {
+  background-color: #142E22;
   transform: translateY(-1px);
 }
 
@@ -197,11 +228,11 @@ h6 *,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 11px;
+  border-radius: 10px;
   background-color: #ffffff;
-  color: var(--ink);
-  border: 1px solid #d5d9e0;
-  padding: 14px 22px;
+  color: #1C3D2E;
+  border: 1px solid #D5CEC0;
+  padding: 13px 22px;
   font-weight: 800;
   font-size: 14px;
   transition: all 0.2s ease;
@@ -209,8 +240,8 @@ h6 *,
 }
 
 .btn-outline:hover {
-  background-color: var(--soft);
-  border-color: #b5bac4;
+  background-color: #F7F4EE;
+  border-color: #1C3D2E;
 }
 
 /* Floor plan drawing preview background */
@@ -227,18 +258,18 @@ body::-webkit-scrollbar {
 
 html::-webkit-scrollbar-track,
 body::-webkit-scrollbar-track {
-  background: #f6f7f9;
+  background: #F7F4EE;
 }
 
 html::-webkit-scrollbar-thumb,
 body::-webkit-scrollbar-thumb {
-  background: #d97706;
+  background: #1C3D2E;
   border-radius: 4px;
 }
 
 html::-webkit-scrollbar-thumb:hover,
 body::-webkit-scrollbar-thumb:hover {
-  background: #b45309;
+  background: #D4662A;
 }
 
 /* Custom Chat Scrollbar for AI Housing Advisor & floating widgets */
@@ -350,8 +381,8 @@ body::-webkit-scrollbar-thumb:hover {
 
 /* Selection */
 ::selection {
-  background: #fcb907;
-  color: #101114;
+  background: #1C3D2E;
+  color: #F7F4EE;
 }
 
 /* Rich HTML Formatting for Database / Shopify / Matrixify HTML fields */

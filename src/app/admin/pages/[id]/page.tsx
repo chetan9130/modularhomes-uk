@@ -289,7 +289,7 @@ export default function AdminEditPage() {
                 type="text"
                 value={page.seoTitle || ""}
                 onChange={(e) => setPage({ ...page, seoTitle: e.target.value })}
-                placeholder="e.g. Modern Steel Cabins | ModularHome.com"
+                placeholder="e.g. Modern Steel Cabins | ModularHomes.co.uk"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#101114] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
               />
             </div>
@@ -317,7 +317,7 @@ export default function AdminEditPage() {
                   type="text"
                   value={page.canonicalUrl || ""}
                   onChange={(e) => setPage({ ...page, canonicalUrl: e.target.value })}
-                  placeholder="https://modularhome.com/..."
+                  placeholder="https://modularhomes.co.uk/..."
                   className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f6f7f9] text-xs text-[#101114] font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
                 />
               </div>

@@ -83,18 +83,18 @@ export default function InvoicePage() {
           <div className="space-y-3">
             <Image
               src="/newmodularlogo.png"
-              alt="ModularHome"
+              alt="ModularHomes.co.uk"
               width={240}
               height={56}
               className="h-10 sm:h-11 w-auto object-contain"
               priority
             />
             <div className="text-xs text-gray-500 leading-relaxed">
-              <div className="font-bold text-[#101114]">ModularHome LLC</div>
+              <div className="font-bold text-[#101114]">ModularHomes.co.uk LLC</div>
               <div>100 Industrial Parkway</div>
               <div>Austin, TX 78701</div>
-              <div>Phone: +1 (812) 595-4033</div>
-              <div>Email: amishbuiltbuildings@gmail.com</div>
+              <div>Phone: +44 (0) 20 7946 0821</div>
+              <div>Email: hello@modularhomes.co.uk</div>
             </div>
           </div>
 
@@ -182,9 +182,9 @@ export default function InvoicePage() {
 
         {/* Footer Notes */}
         <div className="pt-8 border-t border-gray-200 text-center space-y-1 text-xs text-gray-400">
-          <p className="font-bold text-gray-600">Thank you for choosing ModularHome Precision Engineering.</p>
+          <p className="font-bold text-gray-600">Thank you for choosing ModularHomes.co.uk Precision Engineering.</p>
           <p>This invoice serves as proof of purchase and grants licensing for single-structure construction.</p>
-          <p>ModularHome.com • amishbuiltbuildings@gmail.com • +1 (812) 595-4033</p>
+          <p>ModularHomes.co.uk • hello@modularhomes.co.uk • +44 (0) 20 7946 0821</p>
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("buildings");
   if (page) {
-    const title = page.seoTitle || `${page.title} | ModularHome.com`;
+    const title = page.seoTitle || `${page.title} | ModularHomes.co.uk`;
     const description = page.metaDescription || page.subtitle || "Explore our full catalog of modular homes, prefabs, barndominiums, cabins, ADUs, and commercial building solutions.";
     return {
       title,
@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: "Commercial & Residential Homes | ModularHome.com",
+    title: "Commercial & Residential Homes | ModularHomes.co.uk",
     description: "Explore our full catalog of modular homes, prefabs, barndominiums, cabins, ADUs, and commercial building solutions.",
     alternates: { canonical: getCanonicalUrl("/buildings") },
   };

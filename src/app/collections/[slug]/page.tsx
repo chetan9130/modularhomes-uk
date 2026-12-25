@@ -36,7 +36,7 @@ export async function generateMetadata({
 }: CollectionPageProps): Promise<Metadata> {
   const { slug } = await params;
   if (!slug || slug === "undefined" || slug === "null") {
-    return { title: "Collection Not Found | ModularHome.com", robots: { index: false, follow: false } };
+    return { title: "Collection Not Found | ModularHomes.co.uk", robots: { index: false, follow: false } };
   }
 
   const cleanSlug = slug.toLowerCase().trim();
@@ -49,7 +49,7 @@ export async function generateMetadata({
   const robots = getRobotsMetadata(host);
 
   if (slug === "all") {
-    const title = "All Modular Home Models & Floor Plans | ModularHome.com";
+    const title = "All Modular Home Models & Floor Plans | ModularHomes.co.uk";
     const description = "Browse our complete catalog of precision-engineered modular homes, prefab houses, barndominiums, cabins, and turnkey ADUs.";
     const canonical = getCanonicalUrl("/collections/all");
     return {
@@ -61,7 +61,7 @@ export async function generateMetadata({
         title,
         description,
         url: canonical,
-        siteName: "ModularHome.com",
+        siteName: "ModularHomes.co.uk",
         images: [{ url: "/newmodularlogo.png", alt: title }],
       },
     };
@@ -70,7 +70,7 @@ export async function generateMetadata({
   const collection = await getPublicCollectionBySlug(slug);
 
   if (collection) {
-    const title = collection.seoTitle || `${collection.name} | ModularHome.com`;
+    const title = collection.seoTitle || `${collection.name} | ModularHomes.co.uk`;
     const description = collection.metaDescription || collection.tagline || `Explore our ${collection.name} architectural collection engineered for lifetime durability.`;
     const canonical = collection.canonicalUrl || getCanonicalUrl(`/collections/${slug}`);
     const imgUrl = collection.image || collection.bannerImage || "/newmodularlogo.png";
@@ -84,7 +84,7 @@ export async function generateMetadata({
         title,
         description,
         url: canonical,
-        siteName: "ModularHome.com",
+        siteName: "ModularHomes.co.uk",
         images: [{ url: imgUrl, alt: collection.name }],
       },
       twitter: {
@@ -100,8 +100,8 @@ export async function generateMetadata({
   const canonical = getCanonicalUrl(`/collections/${slug}`);
   const formattedName = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   return {
-    title: `${formattedName} | ModularHome.com`,
-    description: `Explore the ${formattedName} collection of modular homes, cabins, and turnkey building kits on ModularHome.com.`,
+    title: `${formattedName} | ModularHomes.co.uk`,
+    description: `Explore the ${formattedName} collection of modular homes, cabins, and turnkey building kits on ModularHomes.co.uk.`,
     alternates: { canonical },
     robots,
   };

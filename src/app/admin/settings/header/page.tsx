@@ -237,7 +237,7 @@ export default function AdminHeaderSettingsPage() {
                 type="text"
                 value={settings?.phone || ""}
                 onChange={(e) => setSettings({ ...settings, phone: e.target.value })}
-                placeholder="+1 (812) 595-4033"
+                placeholder="+44 (0) 20 7946 0821"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs font-mono text-[#101114] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
               />
             </div>
@@ -248,7 +248,7 @@ export default function AdminHeaderSettingsPage() {
                 type="email"
                 value={settings?.email || ""}
                 onChange={(e) => setSettings({ ...settings, email: e.target.value })}
-                placeholder="amishbuiltbuildings@gmail.com"
+                placeholder="hello@modularhomes.co.uk"
                 className="w-full px-3.5 py-2.5 rounded-xl border border-[#d5d9e0] bg-[#f8f9fa] text-xs text-[#101114] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#fcb907]"
               />
             </div>

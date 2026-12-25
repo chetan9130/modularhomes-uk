@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("quote");
   if (page) {
-    const title = page.seoTitle || `${page.title} | ModularHome.com`;
+    const title = page.seoTitle || `${page.title} | ModularHomes.co.uk`;
     const description = page.metaDescription || page.subtitle || "Calculate custom estimates for your modular home, prefab, tiny home, barndominium, or cabin. Customize square footage and options for transparent pricing.";
     return {
       title,
@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   return {
-    title: "Instant Building Quote Calculator | ModularHome.com",
+    title: "Instant Building Quote Calculator | ModularHomes.co.uk",
     description: "Calculate custom estimates for your modular home, prefab, tiny home, barndominium, or cabin. Customize square footage and options for transparent pricing.",
   };
 }
@@ -35,7 +35,7 @@ export default async function QuotePage() {
     getPublicPageBySlug("quote"),
   ]);
 
-  const phone = settings.phone || "+1 (812) 595-4033";
+  const phone = settings.phone || "+44 (0) 20 7946 0821";
   const heroBadge = page?.subtitle ? "Interactive Estimator" : "Interactive Estimator";
   const heroTitle = page?.title || "Instant Building Quote";
   const heroDesc = page?.content || "Configure your home type, fine-tune square footage, and select energy packages. Transparent pricing in under 2 minutes.";

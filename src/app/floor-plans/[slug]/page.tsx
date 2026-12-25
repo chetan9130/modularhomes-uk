@@ -70,12 +70,12 @@ export async function generateMetadata({
 
   if (!plan) {
     return {
-      title: "Floor Plan Not Found | ModularHome.com",
+      title: "Floor Plan Not Found | ModularHomes.co.uk",
       robots: { index: false, follow: false },
     };
   }
 
-  const title = `${plan.title} - Architectural Floor Plan & Blueprints | ModularHome.com`;
+  const title = `${plan.title} - Architectural Floor Plan & Blueprints | ModularHomes.co.uk`;
   const description =
     plan.tagline ||
     plan.description ||
@@ -91,7 +91,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [
         {
           url: plan.previewImage || "/newmodularlogo.png",

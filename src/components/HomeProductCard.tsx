@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Phone } from "lucide-react";
+import { BedDouble, Maximize2 } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
 import { getProductUrl } from "@/utils/productUrls";
 
@@ -26,13 +26,15 @@ interface HomeProductCardProps {
 
 export default function HomeProductCard({ product }: HomeProductCardProps) {
   const formattedPrice = typeof product.price === "number"
-    ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(product.price)
+    ? `From ${new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 }).format(product.price)}`
     : product.price;
 
+  const sqm = product.sqft ? Math.round(product.sqft * 0.0929) : undefined;
+
   const metaString = product.meta || (
-    product.sqft 
-      ? `${product.bedrooms} Bed | ${product.bathrooms} Bath | ${new Intl.NumberFormat("en-US").format(product.sqft)} Sq Ft`
-      : `${product.bedrooms} Bed | ${product.bathrooms} Bath`
+    sqm
+      ? `${product.bedrooms} bedrooms | ${sqm} m²`
+      : `${product.bedrooms} bedrooms | ${product.bathrooms} bath`
   );
 
   const href = product.slug ? getProductUrl(product) : `/buildings`;
@@ -43,10 +45,10 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
     product.name.toLowerCase().includes("bunker");
 
   return (
-    <div className="card overflow-hidden group hover:-translate-y-1 transition-all flex flex-col justify-between relative bg-white border border-gray-100">
+    <div className="rounded-xl overflow-hidden group hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative bg-white border border-[#E5DFD3] shadow-xs hover:shadow-lg">
       {/* Optional Badge */}
       {product.badge && (
-        <span className="absolute top-3 left-3 z-10 bg-[#fcb907] text-[#101114] px-2.5 py-1 rounded-[8px] text-[11px] font-black shadow-sm tracking-tight">
+        <span className="absolute top-3 left-3 z-10 bg-[#1C3D2E] text-white px-2.5 py-1 rounded-md text-[10.5px] font-bold shadow-sm tracking-tight">
           {product.badge}
         </span>
       )}
@@ -54,8 +56,8 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
       {/* Product Image (Clickable) */}
       <Link
         href={href}
-        className={`relative h-[170px] sm:h-[185px] w-full overflow-hidden block ${
-          isShelter ? "bg-[#f8f9fa] p-2" : "bg-gray-100"
+        className={`relative h-[175px] sm:h-[190px] w-full overflow-hidden block ${
+          isShelter ? "bg-[#F7F4EE] p-2" : "bg-[#EFECE4]"
         }`}
       >
         <Image
@@ -66,7 +68,7 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
           className={
             isShelter
               ? "object-contain p-1 transition-transform duration-500 ease-out group-hover:scale-105"
-              : "object-cover transition-transform duration-500 ease-out group-hover:scale-108"
+              : "object-cover transition-transform duration-500 ease-out group-hover:scale-106"
           }
         />
 
@@ -77,7 +79,7 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
             item={{
               title: product.name,
               url: href,
-              description: `${product.name} - ${metaString}. Starting at ${formattedPrice}`,
+              description: `${product.name} - ${metaString}. ${formattedPrice}`,
               image: product.image,
               category: product.badge || "Modular Home",
               price: formattedPrice,
@@ -88,41 +90,53 @@ export default function HomeProductCard({ product }: HomeProductCardProps) {
       </Link>
 
       {/* Card Body */}
-      <div className="p-3.5 flex-1 flex flex-col justify-between font-sans">
+      <div className="p-4 flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="font-sans text-base sm:text-[17px] font-black text-[#101114] mb-1 group-hover:text-[#d97706] transition-colors line-clamp-2 min-h-[44px] sm:min-h-[50px] leading-snug">
-            {product.name}
-          </h3>
-          <div className="font-sans text-[13px] text-[#6b7280] font-medium">
-            {metaString}
+          <Link href={href} className="block">
+            <h3 className="font-display text-[17px] sm:text-[18px] font-black text-[#1B2420] mb-1.5 group-hover:text-[#1C3D2E] transition-colors line-clamp-2 min-h-[46px] leading-snug">
+              {product.name}
+            </h3>
+          </Link>
+          <div className="font-sans text-[12.5px] text-[#5A655E] font-medium flex items-center gap-2 flex-wrap">
+            {product.bedrooms > 0 ? (
+              <>
+                <span className="inline-flex items-center gap-1">
+                  <BedDouble className="w-3.5 h-3.5 text-[#5A655E]" />
+                  <span>{product.bedrooms} {product.bedrooms === 1 ? "bedroom" : "bedrooms"}</span>
+                </span>
+                {sqm && (
+                  <>
+                    <span className="text-[#D5CEC0]">|</span>
+                    <span className="inline-flex items-center gap-1">
+                      <Maximize2 className="w-3 h-3 text-[#5A655E]" />
+                      <span>{sqm} m²</span>
+                    </span>
+                  </>
+                )}
+              </>
+            ) : (
+              <span>{metaString}</span>
+            )}
           </div>
-          <div className="font-sans text-[20px] sm:text-[22px] text-[#101114] font-black my-2.5 flex items-baseline gap-1">
-            <span className="text-[#d97706]">{formattedPrice}</span>
+          <div className="font-sans text-[18px] sm:text-[19px] text-[#1B2420] font-black my-2.5">
+            {formattedPrice}
           </div>
         </div>
 
-        {/* Action Buttons: View Model, Get Quote & Call Icon in ModularHome Theme */}
-        <div className="pt-2 flex items-center gap-1.5 min-w-0 font-sans">
+        {/* Twin Action Buttons: Forest Green View Home + Terracotta Get Quote */}
+        <div className="pt-1.5 grid grid-cols-2 gap-2 font-sans">
           <Link
             href={href}
-            className="flex-1 min-w-0 h-8.5 px-2 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#0f1218] hover:bg-[#1a202c] text-white transition-all duration-200 shadow-xs flex items-center whitespace-nowrap font-sans"
+            className="h-9 px-2 text-xs font-bold rounded-lg text-center justify-center bg-[#1C3D2E] hover:bg-[#142E22] text-white transition-all duration-200 flex items-center whitespace-nowrap"
           >
-            <span>View Details</span>
+            <span>View Home</span>
           </Link>
           <Link
             href={`/quote?model=${encodeURIComponent(product.slug || product.id)}`}
-            className="shrink-0 h-8.5 px-2.5 text-[11px] font-black rounded-[8px] text-center justify-center bg-[#fcb907] hover:bg-[#e5a706] text-[#101114] transition-all duration-200 shadow-xs flex items-center whitespace-nowrap font-sans"
+            className="h-9 px-2 text-xs font-bold rounded-lg text-center justify-center bg-[#D4662A] hover:bg-[#B9541F] text-white transition-all duration-200 flex items-center whitespace-nowrap"
           >
             <span>Get Quote</span>
           </Link>
-          <a
-            href="tel:8125954033"
-            title="Call 812-595-4033"
-            aria-label="Call 812-595-4033"
-            className="w-8.5 h-8.5 shrink-0 rounded-[8px] bg-[#0f1218] hover:bg-[#1a202c] text-[#fcb907] transition-all duration-200 shadow-xs flex items-center justify-center"
-          >
-            <Phone className="w-3.5 h-3.5" />
-          </a>
         </div>
       </div>
     </div>

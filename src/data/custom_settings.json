@@ -1,36 +1,22 @@
 {
-  "companyName": "ModularHome",
-  "logoUrl": "/newmodularlogo.png",
+  "companyName": "ModularHomes.co.uk",
+  "logoUrl": "/modularhomes-uk-logo.svg",
+  "logoSize": 44,
   "faviconUrl": "/favicon.ico",
-  "phone": "+1 (812) 595-4033",
-  "email": "amishbuiltbuildings@gmail.com",
-  "address": "100 Industrial Parkway, Austin, TX 78701",
+  "phone": "+44 (0) 20 7946 0821",
+  "email": "hello@modularhomes.co.uk",
+  "address": "UK Manufacturing Hub & Nationwide Delivery Across England, Scotland & Wales",
+  "businessHours": "Mon – Fri: 8:30 AM – 6:00 PM GMT",
   "socialLinks": {
-    "0": {
-      "url": "https://youtube.com/@modularhome",
-      "platform": "youtube"
-    },
-    "1": {
-      "url": "https://instagram.com/modularhome",
-      "platform": "instagram"
-    },
-    "2": {
-      "url": "https://facebook.com/modularhome",
-      "platform": "facebook"
-    },
-    "3": {
-      "url": "https://tiktok.com/@modularhome",
-      "platform": "tiktok"
-    },
-    "facebook": "https://facebook.com/modularhome",
-    "instagram": "https://instagram.com/modularhome",
-    "youtube": "https://youtube.com/@modularhome",
-    "tiktok": "https://tiktok.com/@modularhome",
+    "facebook": "https://facebook.com/modularhomesuk",
+    "instagram": "https://instagram.com/modularhomesuk",
+    "youtube": "https://youtube.com/@modularhomesuk",
+    "tiktok": "https://tiktok.com/@modularhomesuk",
     "twitter": "",
     "linkedin": ""
   },
   "announcementEnabled": true,
-  "announcementText": "✨ Nationwide Factory Modular Delivery & Precision Engineering",
+  "announcementText": "MODULAR & PREFAB HOMES FOR THE UK",
   "announcementLink": "/buildings",
   "navLinks": [
     {
@@ -46,19 +32,19 @@
       "isVisible": true
     },
     {
-      "label": "Barndominiums",
+      "label": "Barn Homes",
       "href": "/barndominiums",
       "order": 3,
       "isVisible": true
     },
     {
-      "label": "Cabins",
+      "label": "Cabins & Lodges",
       "href": "/cabins",
       "order": 4,
       "isVisible": true
     },
     {
-      "label": "Videos",
+      "label": "Video Tours",
       "href": "/videos",
       "order": 5,
       "isVisible": true
@@ -76,14 +62,14 @@
       "isVisible": true
     }
   ],
-  "footerText": "ModularHome is the leading precision steel-frame and modular home manufacturer delivering sustainable, energy-efficient luxury homes in record time.",
+  "footerText": "ModularHomes.co.uk delivers precision-engineered modular homes, prefab house kits, contemporary barn homes, cabins, and granny annexes across the UK.",
   "footerLinks": [
     {
-      "href": "/privacy",
+      "href": "/privacy-policy",
       "label": "Privacy Policy"
     },
     {
-      "href": "/terms",
+      "href": "/terms-of-service",
       "label": "Terms of Service"
     },
     {
@@ -95,8 +81,8 @@
       "label": "Admin Portal"
     }
   ],
-  "defaultSeoTitle": "ModularHome | Premium Precision Engineered Modular & Steel Homes",
-  "defaultMetaDescription": "Discover next-generation precision-engineered modular homes. Rapid build, engineered durability, luxury architectural finishes.",
-  "ctaLabel": "Get Your Free Quote",
+  "defaultSeoTitle": "ModularHomes.co.uk | Your Land. Your Home. Built Smarter.",
+  "defaultMetaDescription": "Explore modular homes, prefab house kits, barn homes, cabins, granny annexes and turnkey builds across the UK.",
+  "ctaLabel": "Get a Quote",
   "ctaLink": "/quote"
 }

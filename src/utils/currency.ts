@@ -3,9 +3,9 @@ export function formatRupees(val: number | string | null | undefined): string {
   if (!num || isNaN(num) || num <= 0) {
     return "Contact for Pricing";
   }
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("en-GB", {
     style: "currency",
-    currency: "USD",
+    currency: "GBP",
     maximumFractionDigits: 0,
   }).format(num);
 }
@@ -18,9 +18,9 @@ export function formatPrice(val: number | string | null | undefined, fallbackTex
   if (isNaN(num) || num <= 0) {
     return fallbackText;
   }
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("en-GB", {
     style: "currency",
-    currency: "USD",
+    currency: "GBP",
     maximumFractionDigits: 0,
   }).format(num);
 }

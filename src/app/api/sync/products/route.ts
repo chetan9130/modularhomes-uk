@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 /**
  * Centralized Multi-Store Product Synchronization Endpoint (Client Requirement #19)
  * Synchronizes product additions, modifications, and deletions between
- * ModularHome.com, PrefabHome.com, and AmishBuiltCabins.com.
+ * ModularHomes.co.uk, PrefabHome.com, and AmishBuiltCabins.com.
  */
 export async function POST(request: NextRequest) {
   try {
@@ -54,7 +54,7 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({
           success: true,
           skipped: true,
-          message: "Product excluded for ModularHome.com based on targetWebsites filter.",
+          message: "Product excluded for ModularHomes.co.uk based on targetWebsites filter.",
         });
       }
     }
@@ -170,7 +170,7 @@ export async function POST(request: NextRequest) {
       handle: synchronizedRecord.handle,
       title: synchronizedRecord.title,
       timestamp: new Date().toISOString(),
-      synchronizedTo: ["ModularHome.com"],
+      synchronizedTo: ["ModularHomes.co.uk"],
     });
   } catch (errorCause: unknown) {
       const error = normalizeError(errorCause);

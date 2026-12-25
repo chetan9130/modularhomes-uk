@@ -28,7 +28,7 @@ const ACCURATE_DELIVERY_HERO_IMAGE = "https://cdn.shopify.com/s/files/1/0897/295
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("delivery");
-  const title = page?.seoTitle || "Nationwide Delivery & Crane Installation | ModularHome.com";
+  const title = page?.seoTitle || "Nationwide Delivery & Crane Installation | ModularHomes.co.uk";
   const description = page?.metaDescription || "Learn about our nationwide modular home delivery network, oversized transport logistics, site access requirements, and precision crane installation procedures.";
   const canonical = getCanonicalUrl("/delivery");
   const metaImage = page?.featuredImage || ACCURATE_DELIVERY_HERO_IMAGE;
@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: canonical,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [{ url: metaImage, alt: "Modular Home Delivery & Crane Installation" }],
       type: "website",
     },
@@ -138,7 +138,7 @@ const SET_DAY_TIMELINE = [
 
 const DELIVERY_FAQS = [
   {
-    q: "How far nationwide does ModularHome deliver?",
+    q: "How far nationwide does ModularHomes.co.uk deliver?",
     a: "We ship nationwide across all 48 contiguous United States. Modules are dispatched from regional climate-controlled manufacturing hubs to keep transit mileage and shipping costs as economical as possible.",
   },
   {
@@ -161,11 +161,11 @@ export default async function DeliveryPage() {
     "@type": "WebPage",
     name: "Modular Home Delivery & Crane Installation",
     description: "Nationwide freight logistics, crane placement, and site access requirements for modular homes.",
-    url: "https://modularhome.com/delivery",
+    url: "https://modularhomes.co.uk/delivery",
     publisher: {
       "@type": "Organization",
-      name: "ModularHome.com",
-      logo: "https://modularhome.com/newmodularlogo.png",
+      name: "ModularHomes.co.uk",
+      logo: "https://modularhomes.co.uk/newmodularlogo.png",
     },
   };
 
@@ -475,7 +475,7 @@ export default async function DeliveryPage() {
               href="/contact"
               className="bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl transition-all border border-white/20"
             >
-              Call Logistics: (812) 595-4033
+              Call Logistics: +44 (0) 20 7946 0821
             </Link>
           </div>
         </div>

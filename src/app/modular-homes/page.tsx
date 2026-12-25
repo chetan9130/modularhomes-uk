@@ -25,7 +25,7 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Modular Homes & Modern Prefab Floor Plans | ModularHome.com";
+const TITLE = "Modular Homes & Modern Prefab Floor Plans | ModularHomes.co.uk";
 const DESCRIPTION =
   "Explore precision-engineered modular homes, custom prefab floor plans, and turnkey residences. Factory-built with commercial-grade steel framing, superior insulation, and nationwide delivery.";
 const CANONICAL = getCanonicalUrl("/modular-homes");
@@ -43,10 +43,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots,
     alternates: { canonical: CANONICAL },
     openGraph: {
-      title: `${TITLE} | ModularHome.com`,
+      title: `${TITLE} | ModularHomes.co.uk`,
       description: DESCRIPTION,
       url: CANONICAL,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [
         {
           url: HERO_IMAGE,
@@ -57,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${TITLE} | ModularHome.com`,
+      title: `${TITLE} | ModularHomes.co.uk`,
       description: DESCRIPTION,
       images: [HERO_IMAGE],
     },
@@ -156,8 +156,8 @@ export default async function ModularHomesPage() {
     numberOfItems: modularProducts.length,
     publisher: {
       "@type": "Organization",
-      name: "ModularHome.com",
-      url: "https://modularhome.com",
+      name: "ModularHomes.co.uk",
+      url: "https://modularhomes.co.uk",
     },
     mainEntity: {
       "@type": "ItemList",

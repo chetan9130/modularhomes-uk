@@ -65,7 +65,7 @@ const SOCIAL_LINKS = [
       </svg>
     ),
     getUrl: (url: string, title: string) =>
-      `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`Check out ${title} on ModularHome.com`)}`,
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`Check out ${title} on ModularHomes.co.uk`)}`,
   },
   {
     name: "Pinterest",
@@ -94,7 +94,7 @@ const SOCIAL_LINKS = [
     color: "bg-[#475569] hover:bg-[#334155] text-white",
     icon: <Mail className="w-4 h-4" />,
     getUrl: (url: string, title: string) =>
-      `mailto:?subject=${encodeURIComponent(`Check out: ${title}`)}&body=${encodeURIComponent(`Hi,\n\nI thought you might be interested in the ${title} on ModularHome.com:\n\n${url}\n\nPrecision engineered modular and steel home design.`)}`,
+      `mailto:?subject=${encodeURIComponent(`Check out: ${title}`)}&body=${encodeURIComponent(`Hi,\n\nI thought you might be interested in the ${title} on ModularHomes.co.uk:\n\n${url}\n\nPrecision engineered modular and steel home design.`)}`,
   },
 ];
 
@@ -160,7 +160,7 @@ function ShareModal({ item, shareUrl, modalTitle, modalSubtitle, onClose }: Shar
       try {
         await navigator.share({
           title: item.title,
-          text: item.description || `Check out ${item.title} on ModularHome.com`,
+          text: item.description || `Check out ${item.title} on ModularHomes.co.uk`,
           url: shareUrl || window.location.href,
         });
         onClose();

@@ -18,28 +18,28 @@ export default function SipHomesSection({ products = [] }: SipHomesSectionProps)
   if (sipKits.length === 0) return null;
 
   return (
-    <section className="py-12 sm:py-16 bg-white border-b border-[#e7e9ee] font-sans">
+    <section className="py-12 sm:py-16 bg-[#F7F4EE] border-b border-[#E5DFD3] font-sans">
       <div className="wrap">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fcb907]/15 border border-[#fcb907]/30 text-[#d97706] text-[11px] sm:text-xs font-black uppercase tracking-wider mb-2">
-              <Zap className="w-3.5 h-3.5 text-[#d97706]" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E5DFD3] text-[#1C3D2E] text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2">
+              <Zap className="w-3.5 h-3.5 text-[#D4662A]" />
               <span>High-Performance SIP Envelopes</span>
-              <span className="text-gray-400">•</span>
-              <span className="text-[#101114]">Installation Excluded</span>
+              <span className="text-[#D5CEC0]">•</span>
+              <span className="text-[#1B2420]">EPC A-Rated Potential</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-[-1.3px] text-[#101114] m-0">
-              SIP Homes & Panelized Kits
+            <h2 className="font-display text-2xl sm:text-4xl font-black tracking-[-0.02em] text-[#1B2420] m-0">
+              SIP Homes &amp; Panelised Kits
             </h2>
-            <p className="text-sm sm:text-base text-[#6b7280] mt-1.5 mb-0 font-medium max-w-2xl">
-              Engineered Structural Insulated Panel homes built for extreme thermal efficiency, airtight envelope integrity, and rapid jobsite erection.
+            <p className="text-sm sm:text-base text-[#5A655E] mt-1.5 mb-0 font-medium max-w-2xl">
+              Engineered Structural Insulated Panel homes built for exceptional UK thermal performance, airtight envelope integrity, and rapid on-site assembly.
             </p>
           </div>
 
           <Link
             href="/sip-homes"
-            className="text-[#d97706] hover:text-[#b45309] font-black text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group"
+            className="text-[#1C3D2E] hover:text-[#D4662A] font-extrabold text-sm sm:text-base hover:underline whitespace-nowrap self-start sm:self-auto flex items-center gap-1 group transition-colors"
           >
             <span>Explore All SIP Homes</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -47,22 +47,22 @@ export default function SipHomesSection({ products = [] }: SipHomesSectionProps)
         </div>
 
         {/* Feature Highlights Ribbon */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-[#f8f9fa] border border-[#e7e9ee] rounded-2xl mb-6 shadow-2xs text-xs">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-4 bg-white border border-[#E5DFD3] rounded-xl mb-6 text-xs">
           <div className="flex items-center gap-2">
-            <Zap className="w-4 h-4 text-[#d97706] shrink-0" />
-            <span className="font-bold text-[#101114]">R-24 to R-40 EPS Core</span>
+            <Zap className="w-4 h-4 text-[#D4662A] shrink-0" />
+            <span className="font-bold text-[#1B2420]">Ultra-Low U-Value Core</span>
           </div>
           <div className="flex items-center gap-2">
-            <Layers className="w-4 h-4 text-[#d97706] shrink-0" />
-            <span className="font-bold text-[#101114]">Airtight Spline System</span>
+            <Layers className="w-4 h-4 text-[#1C3D2E] shrink-0" />
+            <span className="font-bold text-[#1B2420]">Airtight Spline System</span>
           </div>
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-[#d97706] shrink-0" />
-            <span className="font-bold text-[#101114]">26-Ga Metal Roof & Siding</span>
+            <ShieldCheck className="w-4 h-4 text-[#1C3D2E] shrink-0" />
+            <span className="font-bold text-[#1B2420]">Weather-Tight in Days</span>
           </div>
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-[#d97706] shrink-0" />
-            <span className="font-bold text-[#101114]">DIY / GC (Install Excluded)</span>
+            <AlertTriangle className="w-4 h-4 text-[#D4662A] shrink-0" />
+            <span className="font-bold text-[#1B2420]">Self-Build &amp; Assisted Options</span>
           </div>
         </div>
 

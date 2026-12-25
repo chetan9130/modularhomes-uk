@@ -44,13 +44,13 @@ export async function generateMetadata({
 }: CategoryProductPageProps): Promise<Metadata> {
   const { slug: category, modelSlug } = await params;
   if (!modelSlug || !category || RESERVED_FIRST_SEGMENTS.has(category.toLowerCase())) {
-    return { title: "Page Not Found | ModularHome.com" };
+    return { title: "Page Not Found | ModularHomes.co.uk" };
   }
 
   const model = await getPublicProductBySlug(modelSlug);
   if (!model) {
     return {
-      title: "Product Not Found | ModularHome.com",
+      title: "Product Not Found | ModularHomes.co.uk",
       robots: { index: false, follow: false },
     };
   }
@@ -67,11 +67,11 @@ export async function generateMetadata({
   const canonicalUrl = getCanonicalUrl(`/${canonicalCategory}/${model.slug}`);
 
   const title = model.sqft > 0
-    ? `${model.name} (${model.sqft.toLocaleString()} SQ FT) | ModularHome.com`
-    : `${model.name} | ModularHome.com`;
+    ? `${model.name} (${model.sqft.toLocaleString()} SQ FT) | ModularHomes.co.uk`
+    : `${model.name} | ModularHomes.co.uk`;
   const description =
     truncateText(model.description, 160) ||
-    `Explore the ${model.name} precision-engineered model on ModularHome.com.`;
+    `Explore the ${model.name} precision-engineered model on ModularHomes.co.uk.`;
 
   const productImage = (!model.primaryImage || model.primaryImage.includes("newmodularlogo"))
     ? (model.image && !model.image.includes("newmodularlogo") ? model.image : "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80")
@@ -88,7 +88,7 @@ export async function generateMetadata({
       title,
       description,
       url: canonicalUrl,
-      siteName: "ModularHome.com",
+      siteName: "ModularHomes.co.uk",
       images: [
         {
           url: productImage,
@@ -150,7 +150,7 @@ export default async function CategoryProductPage({ params }: CategoryProductPag
     sku: model.slug,
     brand: {
       "@type": "Brand",
-      name: settings.companyName || "ModularHome.com",
+      name: settings.companyName || "ModularHomes.co.uk",
     },
     category: model.category || categoryName,
     ...(model.startingPrice > 0 && {
@@ -174,13 +174,13 @@ export default async function CategoryProductPage({ params }: CategoryProductPag
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://modularhome.com",
+        item: "https://modularhomes.co.uk",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: categoryName,
-        item: `https://modularhome.com/${effectiveCat}`,
+        item: `https://modularhomes.co.uk/${effectiveCat}`,
       },
       {
         "@type": "ListItem",

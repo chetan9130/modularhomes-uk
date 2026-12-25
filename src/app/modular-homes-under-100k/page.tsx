@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: CANONICAL,
-    siteName: "ModularHome.com",
+    siteName: "ModularHomes.co.uk",
     images: [{ url: IMAGE, alt: "Affordable modular homes under $100k" }],
   },
   twitter: {
@@ -140,8 +140,8 @@ export default async function ModularHomesUnder100kPage() {
     numberOfItems: affordable.length,
     publisher: {
       "@type": "Organization",
-      name: "ModularHome.com",
-      url: "https://modularhome.com",
+      name: "ModularHomes.co.uk",
+      url: "https://modularhomes.co.uk",
     },
     mainEntity: {
       "@type": "ItemList",

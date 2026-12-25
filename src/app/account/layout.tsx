@@ -35,27 +35,27 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
   useEffect(() => {
     if (typeof document === "undefined") return;
     if (pathname === "/account") {
-      document.title = "My Account Dashboard | ModularHome.com";
+      document.title = "My Account Dashboard | ModularHomes.co.uk";
     } else if (pathname === "/account/orders") {
-      document.title = "My Orders & Receipts | ModularHome.com";
+      document.title = "My Orders & Receipts | ModularHomes.co.uk";
     } else if (pathname.startsWith("/account/orders/")) {
-      document.title = "Order Details | ModularHome.com";
+      document.title = "Order Details | ModularHomes.co.uk";
     } else if (pathname === "/account/downloads") {
-      document.title = "My Blueprint Downloads | ModularHome.com";
+      document.title = "My Blueprint Downloads | ModularHomes.co.uk";
     } else if (pathname === "/account/profile") {
-      document.title = "Account Profile & Settings | ModularHome.com";
+      document.title = "Account Profile & Settings | ModularHomes.co.uk";
     } else if (pathname === "/account/forgot-password") {
-      document.title = "Forgot Password | ModularHome.com";
+      document.title = "Forgot Password | ModularHomes.co.uk";
     } else if (pathname === "/account/reset-password") {
-      document.title = "Reset Password | ModularHome.com";
+      document.title = "Reset Password | ModularHomes.co.uk";
     } else if (pathname.startsWith("/account/invoices/")) {
-      document.title = "Order Invoice & Receipt | ModularHome.com";
+      document.title = "Order Invoice & Receipt | ModularHomes.co.uk";
     } else if (pathname === "/account/verify") {
-      document.title = "Verify Customer Email | ModularHome.com";
+      document.title = "Verify Customer Email | ModularHomes.co.uk";
     } else if (pathname === "/account/login") {
-      document.title = "Customer Sign In | ModularHome.com";
+      document.title = "Customer Sign In | ModularHomes.co.uk";
     } else if (pathname === "/account/signup") {
-      document.title = "Create Customer Account | ModularHome.com";
+      document.title = "Create Customer Account | ModularHomes.co.uk";
     }
   }, [pathname]);
 

@@ -314,7 +314,7 @@ export default function AdminUsersPage() {
                   type="email"
                   required
                   disabled={!!editingUser}
-                  placeholder="name@modularhome.com"
+                  placeholder="name@modularhomes.co.uk"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full px-3.5 py-2.5 text-xs rounded-xl border border-[#e7e9ee] bg-[#f8f9fa] focus:bg-white focus:outline-none focus:border-[#fcb907] font-mono disabled:opacity-60"

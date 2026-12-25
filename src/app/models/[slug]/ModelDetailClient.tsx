@@ -45,7 +45,7 @@ interface ModelDetailClientProps {
 export default function ModelDetailClient({
   model,
   relatedModels = [],
-  phone = "+1 (812) 595-4033",
+  phone = "+44 (0) 20 7946 0821",
   currentCategory,
 }: ModelDetailClientProps) {
   const fallbackImg = getCategoryFallbackImage(model?.category || model?.series, model?.name, model?.slug);
@@ -507,11 +507,11 @@ export default function ModelDetailClient({
                 {/* Secondary Actions */}
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
                   <a
-                    href="tel:8125954033"
+                    href="tel:+442079460821"
                     className="btn-outline py-2.5 px-2 text-[11px] sm:text-xs font-bold rounded-[9px] flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#d97706] shrink-0" />
-                    <span>Call 812-595-4033</span>
+                    <span>Call +44 (0) 20 7946 0821</span>
                   </a>
 
                   <Link
@@ -875,11 +875,11 @@ export default function ModelDetailClient({
                   </button>
 
                   <a
-                    href="tel:8125954033"
+                    href="tel:+442079460821"
                     className="btn-outline w-full py-2.5 text-xs font-bold rounded-[11px] flex items-center justify-center gap-2"
                   >
                     <Phone className="w-3.5 h-3.5 text-[#d97706] shrink-0" />
-                    <span>Call 812-595-4033</span>
+                    <span>Call +44 (0) 20 7946 0821</span>
                   </a>
 
                   <ShareButton
