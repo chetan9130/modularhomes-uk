@@ -33,11 +33,18 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.NEXT_PUBLIC_SITE_URL || "modularhomes.co.uk";
   const robots = getRobotsMetadata(host);
 
-  const title = settings.defaultSeoTitle || `${settings.companyName || "ModularHomes.co.uk"} | Your Land. Your Home. Built Smarter.`;
-  const description = settings.defaultMetaDescription || "Explore modular homes, prefab house kits, barn homes, cabins, granny annexes and turnkey builds across the UK.";
+  const sanitizeBrand = (val?: string | null) =>
+    (val || "")
+      .replace(/ModularHome\.com/gi, "ModularHomes.co.uk")
+      .replace(/\bModularHome\b/gi, "ModularHomes.co.uk")
+      .trim();
+
+  const companyName = "ModularHomes.co.uk";
+  const title = sanitizeBrand(settings.defaultSeoTitle) || `${companyName} | Your Land. Your Home. Built Smarter.`;
+  const description = sanitizeBrand(settings.defaultMetaDescription) || "Explore modular homes, prefab house kits, barn homes, cabins, granny annexes and turnkey builds across the UK.";
   const siteUrl = PRODUCTION_CANONICAL_HOST;
-  const logoUrl = settings.logoUrl && !settings.logoUrl.includes("newmodularlogo") ? settings.logoUrl : "/modularhomes-uk-logo.svg";
-  const faviconUrl = settings.faviconUrl || "/favicon.png?v=4";
+  const logoUrl = "/modularhomes-uk-logo.svg";
+  const faviconUrl = "/favicon.png?v=5";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -48,23 +55,22 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description,
     keywords: [
-      settings.companyName || "ModularHomes.co.uk",
-      "Modular Homes",
-      "Prefab Homes",
-      "Barndominiums",
-      "Cabins",
-      "Tiny Homes",
-      "ADUs",
-      "A-Frame Homes",
+      companyName,
+      "Modular Homes UK",
+      "Prefab Homes UK",
+      "Barn Homes",
+      "Cabins & Lodges",
+      "Granny Annexes",
+      "House Kits",
       "Floor Plans",
-      "Factory Built Homes",
+      "Factory Built Homes UK",
     ],
     icons: {
       icon: [
         { url: faviconUrl, type: "image/png" },
-        { url: "/favicon-32x32.png?v=4", sizes: "32x32", type: "image/png" },
-        { url: "/favicon-16x16.png?v=4", sizes: "16x16", type: "image/png" },
-        { url: "/favicon.ico?v=4" },
+        { url: "/favicon-32x32.png?v=5", sizes: "32x32", type: "image/png" },
+        { url: "/favicon-16x16.png?v=5", sizes: "16x16", type: "image/png" },
+        { url: "/favicon.ico?v=5" },
       ],
       shortcut: faviconUrl,
       apple: [
@@ -75,13 +81,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       type: "website",
-      siteName: settings.companyName || "ModularHomes.co.uk",
+      siteName: companyName,
       images: [
         {
           url: logoUrl,
           width: 1200,
           height: 630,
-          alt: `${settings.companyName || "ModularHomes.co.uk"} Logo`,
+          alt: `${companyName} Logo`,
         },
       ],
     },

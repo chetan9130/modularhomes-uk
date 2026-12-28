@@ -26,18 +26,32 @@ export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublicPageBySlug("home");
+  const sanitizeBrand = (val?: string | null) =>
+    (val || "")
+      .replace(/ModularHome\.com/gi, "ModularHomes.co.uk")
+      .replace(/\bModularHome\b/gi, "ModularHomes.co.uk")
+      .trim();
+
   if (page) {
-    const title = page.seoTitle || "Modern Modular Homes & Turnkey Prefab Housing | ModularHomes.co.uk";
-    const description = page.metaDescription || page.subtitle || "ModularHomes.co.uk offers precision engineered steel modular homes, customizable floor plans, and instant turnkey quotes nationwide.";
+    const rawTitle = sanitizeBrand(page.seoTitle);
+    const title = rawTitle || "ModularHomes.co.uk | Modern Modular & Prefab Homes Across the UK";
+    const description =
+      sanitizeBrand(page.metaDescription || page.subtitle) ||
+      "Explore modular homes, prefab house kits, barn homes, cabins, granny annexes and turnkey builds across the UK.";
+    const ogImage =
+      page.ogImage && !page.ogImage.includes("newmodularlogo")
+        ? page.ogImage
+        : "/images/uk-hero-modular-home.jpg";
     return {
       title,
       description,
       openGraph: {
-        title: page.ogTitle || title,
-        description: page.ogDescription || description,
-        images: page.ogImage ? [{ url: page.ogImage }] : (page.featuredImage ? [{ url: page.featuredImage }] : [{ url: "/newmodularlogo.png" }]),
+        title: sanitizeBrand(page.ogTitle) || title,
+        description: sanitizeBrand(page.ogDescription) || description,
+        siteName: "ModularHomes.co.uk",
+        images: [{ url: ogImage }],
       },
-      alternates: page.canonicalUrl ? { canonical: page.canonicalUrl } : undefined,
+      alternates: { canonical: "https://modularhomes.co.uk" },
     };
   }
 
