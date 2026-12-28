@@ -15,6 +15,7 @@ import {
   BookOpen, 
   Info, 
   PhoneCall, 
+  Mail,
   Star, 
   Compass,
   Layers,
@@ -425,7 +426,7 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
       {announcementEnabled && (
         <div className="bg-[#1C3D2E] text-white text-[12px] border-b border-[#142E22] select-none w-full">
           <div className="wrap py-2 flex items-center justify-between gap-2">
-            {/* Left: UK Tagline & Phone */}
+            {/* Left: UK Tagline & Email Contact */}
             <div className="flex items-center gap-3 sm:gap-4 text-white/90 overflow-hidden">
               <Link
                 href={announcementLink}
@@ -434,14 +435,14 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
                 {announcementText}
               </Link>
 
-              <span className="text-white/30 text-[10px] hidden md:inline">|</span>
+              <span className="text-white/30 text-[10px] hidden sm:inline">|</span>
 
               <a
-                href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                className="hidden md:inline-flex items-center gap-1.5 hover:text-[#F7F4EE] transition-colors text-[12px] font-semibold text-white/90 shrink-0"
+                href="mailto:amishbuiltbuildings@gmail.com"
+                className="hidden sm:inline-flex items-center gap-1.5 hover:text-[#F7F4EE] transition-colors text-[12px] font-semibold text-white/90 shrink-0"
               >
-                <PhoneCall className="w-3.5 h-3.5 text-[#D4662A] shrink-0" />
-                <span className="whitespace-nowrap">{phone}</span>
+                <Mail className="w-3.5 h-3.5 text-[#D4662A] shrink-0" />
+                <span className="whitespace-nowrap">amishbuiltbuildings@gmail.com</span>
               </a>
             </div>
 
@@ -1418,13 +1419,14 @@ function NavbarContent({ initialSettings, customPages = [], megaMenuCatalog = {}
 
             {/* Bottom Actions */}
             <div className="pt-4 space-y-2.5 border-t border-[#E5DFD3] mt-4">
-              <Link
-                href="/contact"
+              <a
+                href="mailto:amishbuiltbuildings@gmail.com"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full py-2.5 bg-[#1C3D2E] hover:bg-[#142E22] text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-colors"
               >
-                <span>Call {phone}</span>
-              </Link>
+                <Mail className="w-3.5 h-3.5 text-[#D4662A]" />
+                <span>amishbuiltbuildings@gmail.com</span>
+              </a>
 
               <Link
                 href={ctaLink}
