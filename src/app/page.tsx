@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowRight, Play, Truck, BadgePoundSterling, Wrench, Star } from "lucide-react";
-import HomeSearchBox from "@/components/HomeSearchBox";
+import { ArrowRight, Calendar, Truck, BadgePoundSterling, PencilRuler, Leaf, ShieldCheck } from "lucide-react";
 import CategoryGrid from "@/components/CategoryGrid";
 import HomeProductCard, { ProductItem } from "@/components/HomeProductCard";
 import HomeModelsShowcase from "@/components/HomeModelsShowcase";
@@ -160,77 +159,126 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F7F4EE]">
-      {/* 1. COMPACT FULL-BLEED SHOP-FIRST HERO BANNER */}
-      <section
-        className="text-white relative overflow-hidden bg-[#10231A] bg-cover bg-center pt-7 pb-14 sm:pt-9 sm:pb-16 lg:pt-10 lg:pb-16"
-        style={{
-          backgroundImage: `linear-gradient(95deg, rgba(16,35,26,0.92) 0%, rgba(16,35,26,0.75) 44%, rgba(16,35,26,0.18) 100%), url('${heroBgImage}')`,
-        }}
-      >
-        <div className="wrap w-full relative z-10">
-          <div className="max-w-xl text-left">
-            {/* Compact Eyebrow */}
-            <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] text-[#E67A3E] mb-1.5">
-              MODERN. DURABLE. FACTORY-BUILT.
-            </p>
+      {/* 1. FULL-BLEED EDITORIAL HERO BANNER + 5-PILLAR TRUST BAR */}
+      <section className="relative overflow-hidden bg-[#0E1E17] text-white">
+        {/* Background Architectural Photo with Deep Forest Gradient Overlay */}
+        <div
+          className="relative bg-cover bg-center min-h-[440px] sm:min-h-[500px] lg:min-h-[550px] flex items-center py-12 sm:py-16 lg:py-20"
+          style={{
+            backgroundImage: `linear-gradient(90deg, rgba(14,30,23,0.95) 0%, rgba(14,30,23,0.82) 38%, rgba(14,30,23,0.38) 68%, rgba(14,30,23,0.14) 100%), url('${heroBgImage}')`,
+          }}
+        >
+          <div className="wrap w-full relative z-10">
+            <div className="max-w-xl text-left">
+              {/* Bold Uppercase 2-Line Serif Headline */}
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[62px] font-black uppercase tracking-[-0.02em] text-white leading-[0.98] mb-3.5 drop-shadow-sm">
+                FIND YOUR
+                <span className="block">DREAM HOME</span>
+              </h1>
 
-            {/* Tight 2-Line Headline */}
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-black tracking-[-1.2px] text-white leading-[1.06] mb-2.5 drop-shadow-sm">
-              Find Your Perfect
-              <span className="block text-[#E67A3E]">Modular Home</span>
-            </h1>
+              {/* Slanted Highlight Ribbon */}
+              <div className="inline-block bg-[#D4662A] -skew-x-6 px-4 sm:px-5 py-2 mb-5 shadow-md">
+                <p className="skew-x-6 font-sans text-sm sm:text-base lg:text-[18px] font-black italic uppercase tracking-[0.02em] text-white m-0 leading-none">
+                  AT A PRICE YOU CAN AFFORD.
+                </p>
+              </div>
 
-            {/* Short Subheading */}
-            <p className="text-xs sm:text-sm md:text-[15px] text-[#F7F4EE]/90 leading-snug max-w-md mb-4 sm:mb-5 font-medium">
-              Browse turnkey modular homes, barn homes, cabins, annexes, and custom house kits delivered across the UK.
-            </p>
+              {/* Clean Subtitle */}
+              <p className="font-sans text-sm sm:text-base text-[#F7F4EE]/90 leading-relaxed max-w-md mb-7 font-medium">
+                Affordable prefab, modular, and family homes across the UK — quality, comfort, and value for every stage of life.
+              </p>
 
-            {/* Primary & Secondary CTAs */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
-              <Link
-                href="/buildings"
-                className="inline-flex items-center justify-center gap-2 bg-[#D4662A] hover:bg-[#B9541F] text-white py-2.5 px-5 text-xs sm:text-sm font-black rounded-lg shadow-md transition-all duration-200 group"
-              >
-                <span>Browse Modular Homes</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform stroke-[2.5]" />
-              </Link>
+              {/* Twin Primary & Secondary CTAs */}
+              <div className="flex flex-wrap items-center gap-3 sm:gap-3.5">
+                <Link
+                  href="/buildings"
+                  className="inline-flex items-center justify-center gap-2 bg-[#D4662A] hover:bg-[#B9541F] text-white py-3.5 px-6 text-sm font-black rounded-lg shadow-md transition-all duration-200 group"
+                >
+                  <span>Explore Homes</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform stroke-[2.5]" />
+                </Link>
 
-              <Link
-                href="/videos"
-                className="inline-flex items-center justify-center gap-2 bg-[#10231A]/70 hover:bg-white/15 backdrop-blur-xs border border-white/35 text-white py-2.5 px-4 text-xs sm:text-sm font-bold rounded-lg transition-all duration-200"
-              >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Watch Video Tours</span>
-              </Link>
+                <Link
+                  href="/quote"
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#F7F4EE] text-[#1B2420] py-3.5 px-6 text-sm font-black rounded-lg shadow-md transition-all duration-200"
+                >
+                  <Calendar className="w-4 h-4 text-[#1C3D2E] shrink-0" />
+                  <span>Request Consultation</span>
+                </Link>
+              </div>
             </div>
+          </div>
+        </div>
 
-            {/* Inline 4-Item Trust Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-[11px] sm:text-xs text-[#F7F4EE]/90 font-semibold max-w-xl">
-              <div className="flex items-center gap-1.5">
-                <Truck className="w-4 h-4 text-[#E67A3E] shrink-0" />
-                <span className="leading-tight">UK-Wide Delivery</span>
+        {/* Attached 5-Item Bottom Trust Strip */}
+        <div className="bg-[#10241B] border-t border-white/10">
+          <div className="wrap py-4 sm:py-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-4 gap-x-4 lg:gap-0 lg:divide-x lg:divide-white/10">
+              <div className="flex items-center gap-3 lg:pr-5">
+                <BadgePoundSterling className="w-6 h-6 text-[#E67A3E] shrink-0 stroke-[1.75]" />
+                <div>
+                  <div className="text-xs sm:text-[13px] font-extrabold text-white leading-tight">
+                    Affordable Pricing
+                  </div>
+                  <div className="text-[11px] text-white/65 leading-snug mt-0.5">
+                    Quality homes within reach
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5">
-                <BadgePoundSterling className="w-4 h-4 text-[#E67A3E] shrink-0" />
-                <span className="leading-tight">Budget-Friendly Options</span>
+
+              <div className="flex items-center gap-3 lg:px-5">
+                <Truck className="w-6 h-6 text-[#E67A3E] shrink-0 stroke-[1.75]" />
+                <div>
+                  <div className="text-xs sm:text-[13px] font-extrabold text-white leading-tight">
+                    UK-Wide Delivery
+                  </div>
+                  <div className="text-[11px] text-white/65 leading-snug mt-0.5">
+                    From the factory to your plot
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Wrench className="w-4 h-4 text-[#E67A3E] shrink-0" />
-                <span className="leading-tight">Turnkey + DIY Choices</span>
+
+              <div className="flex items-center gap-3 lg:px-5">
+                <PencilRuler className="w-6 h-6 text-[#E67A3E] shrink-0 stroke-[1.75]" />
+                <div>
+                  <div className="text-xs sm:text-[13px] font-extrabold text-white leading-tight">
+                    Custom Layouts
+                  </div>
+                  <div className="text-[11px] text-white/65 leading-snug mt-0.5">
+                    Find a plan that fits your life
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-1.5">
-                <Star className="w-4 h-4 text-[#E67A3E] shrink-0" />
-                <span className="leading-tight">Hundreds of Models</span>
+
+              <div className="flex items-center gap-3 lg:px-5">
+                <Leaf className="w-6 h-6 text-[#E67A3E] shrink-0 stroke-[1.75]" />
+                <div>
+                  <div className="text-xs sm:text-[13px] font-extrabold text-white leading-tight">
+                    Thoughtful Design
+                  </div>
+                  <div className="text-[11px] text-white/65 leading-snug mt-0.5">
+                    Built for everyday comfort
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 lg:pl-5 col-span-2 sm:col-span-1">
+                <ShieldCheck className="w-6 h-6 text-[#E67A3E] shrink-0 stroke-[1.75]" />
+                <div>
+                  <div className="text-xs sm:text-[13px] font-extrabold text-white leading-tight">
+                    Expert Guidance
+                  </div>
+                  <div className="text-[11px] text-white/65 leading-snug mt-0.5">
+                    Support at every step
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. FLOATING COMPACT SEARCH & FILTER BAR */}
-      <HomeSearchBox categories={homeCategories} totalModelsCount={homeProducts?.length} />
-
-      {/* 3. EXPLORE MODULAR HOME STYLES (Immediately visible above the fold) */}
+      {/* 2. EXPLORE MODULAR HOME STYLES */}
       <CategoryGrid categories={homeCategories} collections={collections} />
 
       {/* 5. HOMES AVAILABLE RIGHT NOW (Interactive Category-Filtered Home Models Showcase) */}
